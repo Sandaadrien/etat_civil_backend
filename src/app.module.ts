@@ -18,6 +18,7 @@ import { ActivationModule } from './activation/activation.module';
 import { OauthModule } from './oauth/oauth.module';
 import { CitizenAuthController } from './citizen-auth/citizen-auth.controller';
 import { CitizenAuthModule } from './citizen-auth/citizen-auth.module';
+import { HistoryModule } from './history/history.module';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { CitizenAuthModule } from './citizen-auth/citizen-auth.module';
     ActivationModule,
     OauthModule,
     CitizenAuthModule,
+    HistoryModule,
   ],
   controllers: [AppController, DashboardController, CitizenAuthController],
   providers: [AppService, DocumentTypeService, DashboardService],
