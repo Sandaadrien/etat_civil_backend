@@ -187,6 +187,8 @@ export type documentWhereInput = {
   document_file?: Prisma.XOR<Prisma.Document_fileNullableScalarRelationFilter, Prisma.document_fileWhereInput> | null
   document_mrz?: Prisma.XOR<Prisma.Document_mrzNullableScalarRelationFilter, Prisma.document_mrzWhereInput> | null
   document_ocr_result?: Prisma.Document_ocr_resultListRelationFilter
+  document_share_item?: Prisma.Document_share_itemListRelationFilter
+  shared_document?: Prisma.Shared_documentListRelationFilter
 }
 
 export type documentOrderByWithRelationInput = {
@@ -200,6 +202,8 @@ export type documentOrderByWithRelationInput = {
   document_file?: Prisma.document_fileOrderByWithRelationInput
   document_mrz?: Prisma.document_mrzOrderByWithRelationInput
   document_ocr_result?: Prisma.document_ocr_resultOrderByRelationAggregateInput
+  document_share_item?: Prisma.document_share_itemOrderByRelationAggregateInput
+  shared_document?: Prisma.shared_documentOrderByRelationAggregateInput
 }
 
 export type documentWhereUniqueInput = Prisma.AtLeast<{
@@ -216,6 +220,8 @@ export type documentWhereUniqueInput = Prisma.AtLeast<{
   document_file?: Prisma.XOR<Prisma.Document_fileNullableScalarRelationFilter, Prisma.document_fileWhereInput> | null
   document_mrz?: Prisma.XOR<Prisma.Document_mrzNullableScalarRelationFilter, Prisma.document_mrzWhereInput> | null
   document_ocr_result?: Prisma.Document_ocr_resultListRelationFilter
+  document_share_item?: Prisma.Document_share_itemListRelationFilter
+  shared_document?: Prisma.Shared_documentListRelationFilter
 }, "id">
 
 export type documentOrderByWithAggregationInput = {
@@ -249,6 +255,8 @@ export type documentCreateInput = {
   document_file?: Prisma.document_fileCreateNestedOneWithoutDocumentInput
   document_mrz?: Prisma.document_mrzCreateNestedOneWithoutDocumentInput
   document_ocr_result?: Prisma.document_ocr_resultCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentCreateNestedManyWithoutDocumentInput
 }
 
 export type documentUncheckedCreateInput = {
@@ -260,6 +268,8 @@ export type documentUncheckedCreateInput = {
   document_file?: Prisma.document_fileUncheckedCreateNestedOneWithoutDocumentInput
   document_mrz?: Prisma.document_mrzUncheckedCreateNestedOneWithoutDocumentInput
   document_ocr_result?: Prisma.document_ocr_resultUncheckedCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemUncheckedCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type documentUpdateInput = {
@@ -271,6 +281,8 @@ export type documentUpdateInput = {
   document_file?: Prisma.document_fileUpdateOneWithoutDocumentNestedInput
   document_mrz?: Prisma.document_mrzUpdateOneWithoutDocumentNestedInput
   document_ocr_result?: Prisma.document_ocr_resultUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentUncheckedUpdateInput = {
@@ -282,6 +294,8 @@ export type documentUncheckedUpdateInput = {
   document_file?: Prisma.document_fileUncheckedUpdateOneWithoutDocumentNestedInput
   document_mrz?: Prisma.document_mrzUncheckedUpdateOneWithoutDocumentNestedInput
   document_ocr_result?: Prisma.document_ocr_resultUncheckedUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUncheckedUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentCreateManyInput = {
@@ -471,6 +485,34 @@ export type documentUncheckedUpdateManyWithoutEnrolmentNestedInput = {
   deleteMany?: Prisma.documentScalarWhereInput | Prisma.documentScalarWhereInput[]
 }
 
+export type documentCreateNestedOneWithoutDocument_share_itemInput = {
+  create?: Prisma.XOR<Prisma.documentCreateWithoutDocument_share_itemInput, Prisma.documentUncheckedCreateWithoutDocument_share_itemInput>
+  connectOrCreate?: Prisma.documentCreateOrConnectWithoutDocument_share_itemInput
+  connect?: Prisma.documentWhereUniqueInput
+}
+
+export type documentUpdateOneRequiredWithoutDocument_share_itemNestedInput = {
+  create?: Prisma.XOR<Prisma.documentCreateWithoutDocument_share_itemInput, Prisma.documentUncheckedCreateWithoutDocument_share_itemInput>
+  connectOrCreate?: Prisma.documentCreateOrConnectWithoutDocument_share_itemInput
+  upsert?: Prisma.documentUpsertWithoutDocument_share_itemInput
+  connect?: Prisma.documentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.documentUpdateToOneWithWhereWithoutDocument_share_itemInput, Prisma.documentUpdateWithoutDocument_share_itemInput>, Prisma.documentUncheckedUpdateWithoutDocument_share_itemInput>
+}
+
+export type documentCreateNestedOneWithoutShared_documentInput = {
+  create?: Prisma.XOR<Prisma.documentCreateWithoutShared_documentInput, Prisma.documentUncheckedCreateWithoutShared_documentInput>
+  connectOrCreate?: Prisma.documentCreateOrConnectWithoutShared_documentInput
+  connect?: Prisma.documentWhereUniqueInput
+}
+
+export type documentUpdateOneRequiredWithoutShared_documentNestedInput = {
+  create?: Prisma.XOR<Prisma.documentCreateWithoutShared_documentInput, Prisma.documentUncheckedCreateWithoutShared_documentInput>
+  connectOrCreate?: Prisma.documentCreateOrConnectWithoutShared_documentInput
+  upsert?: Prisma.documentUpsertWithoutShared_documentInput
+  connect?: Prisma.documentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.documentUpdateToOneWithWhereWithoutShared_documentInput, Prisma.documentUpdateWithoutShared_documentInput>, Prisma.documentUncheckedUpdateWithoutShared_documentInput>
+}
+
 export type documentCreateWithoutDocument_fileInput = {
   id?: string
   created_at?: Date | string
@@ -479,6 +521,8 @@ export type documentCreateWithoutDocument_fileInput = {
   document_type: Prisma.document_typeCreateNestedOneWithoutDocumentInput
   document_mrz?: Prisma.document_mrzCreateNestedOneWithoutDocumentInput
   document_ocr_result?: Prisma.document_ocr_resultCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentCreateNestedManyWithoutDocumentInput
 }
 
 export type documentUncheckedCreateWithoutDocument_fileInput = {
@@ -489,6 +533,8 @@ export type documentUncheckedCreateWithoutDocument_fileInput = {
   updated_at?: Date | string | null
   document_mrz?: Prisma.document_mrzUncheckedCreateNestedOneWithoutDocumentInput
   document_ocr_result?: Prisma.document_ocr_resultUncheckedCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemUncheckedCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type documentCreateOrConnectWithoutDocument_fileInput = {
@@ -515,6 +561,8 @@ export type documentUpdateWithoutDocument_fileInput = {
   document_type?: Prisma.document_typeUpdateOneRequiredWithoutDocumentNestedInput
   document_mrz?: Prisma.document_mrzUpdateOneWithoutDocumentNestedInput
   document_ocr_result?: Prisma.document_ocr_resultUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentUncheckedUpdateWithoutDocument_fileInput = {
@@ -525,6 +573,8 @@ export type documentUncheckedUpdateWithoutDocument_fileInput = {
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   document_mrz?: Prisma.document_mrzUncheckedUpdateOneWithoutDocumentNestedInput
   document_ocr_result?: Prisma.document_ocr_resultUncheckedUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUncheckedUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentCreateWithoutDocument_mrzInput = {
@@ -535,6 +585,8 @@ export type documentCreateWithoutDocument_mrzInput = {
   document_type: Prisma.document_typeCreateNestedOneWithoutDocumentInput
   document_file?: Prisma.document_fileCreateNestedOneWithoutDocumentInput
   document_ocr_result?: Prisma.document_ocr_resultCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentCreateNestedManyWithoutDocumentInput
 }
 
 export type documentUncheckedCreateWithoutDocument_mrzInput = {
@@ -545,6 +597,8 @@ export type documentUncheckedCreateWithoutDocument_mrzInput = {
   updated_at?: Date | string | null
   document_file?: Prisma.document_fileUncheckedCreateNestedOneWithoutDocumentInput
   document_ocr_result?: Prisma.document_ocr_resultUncheckedCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemUncheckedCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type documentCreateOrConnectWithoutDocument_mrzInput = {
@@ -571,6 +625,8 @@ export type documentUpdateWithoutDocument_mrzInput = {
   document_type?: Prisma.document_typeUpdateOneRequiredWithoutDocumentNestedInput
   document_file?: Prisma.document_fileUpdateOneWithoutDocumentNestedInput
   document_ocr_result?: Prisma.document_ocr_resultUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentUncheckedUpdateWithoutDocument_mrzInput = {
@@ -581,6 +637,8 @@ export type documentUncheckedUpdateWithoutDocument_mrzInput = {
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   document_file?: Prisma.document_fileUncheckedUpdateOneWithoutDocumentNestedInput
   document_ocr_result?: Prisma.document_ocr_resultUncheckedUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUncheckedUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentCreateWithoutDocument_ocr_resultInput = {
@@ -591,6 +649,8 @@ export type documentCreateWithoutDocument_ocr_resultInput = {
   document_type: Prisma.document_typeCreateNestedOneWithoutDocumentInput
   document_file?: Prisma.document_fileCreateNestedOneWithoutDocumentInput
   document_mrz?: Prisma.document_mrzCreateNestedOneWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentCreateNestedManyWithoutDocumentInput
 }
 
 export type documentUncheckedCreateWithoutDocument_ocr_resultInput = {
@@ -601,6 +661,8 @@ export type documentUncheckedCreateWithoutDocument_ocr_resultInput = {
   updated_at?: Date | string | null
   document_file?: Prisma.document_fileUncheckedCreateNestedOneWithoutDocumentInput
   document_mrz?: Prisma.document_mrzUncheckedCreateNestedOneWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemUncheckedCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type documentCreateOrConnectWithoutDocument_ocr_resultInput = {
@@ -627,6 +689,8 @@ export type documentUpdateWithoutDocument_ocr_resultInput = {
   document_type?: Prisma.document_typeUpdateOneRequiredWithoutDocumentNestedInput
   document_file?: Prisma.document_fileUpdateOneWithoutDocumentNestedInput
   document_mrz?: Prisma.document_mrzUpdateOneWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentUncheckedUpdateWithoutDocument_ocr_resultInput = {
@@ -637,6 +701,8 @@ export type documentUncheckedUpdateWithoutDocument_ocr_resultInput = {
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   document_file?: Prisma.document_fileUncheckedUpdateOneWithoutDocumentNestedInput
   document_mrz?: Prisma.document_mrzUncheckedUpdateOneWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUncheckedUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentCreateWithoutDocument_typeInput = {
@@ -647,6 +713,8 @@ export type documentCreateWithoutDocument_typeInput = {
   document_file?: Prisma.document_fileCreateNestedOneWithoutDocumentInput
   document_mrz?: Prisma.document_mrzCreateNestedOneWithoutDocumentInput
   document_ocr_result?: Prisma.document_ocr_resultCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentCreateNestedManyWithoutDocumentInput
 }
 
 export type documentUncheckedCreateWithoutDocument_typeInput = {
@@ -657,6 +725,8 @@ export type documentUncheckedCreateWithoutDocument_typeInput = {
   document_file?: Prisma.document_fileUncheckedCreateNestedOneWithoutDocumentInput
   document_mrz?: Prisma.document_mrzUncheckedCreateNestedOneWithoutDocumentInput
   document_ocr_result?: Prisma.document_ocr_resultUncheckedCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemUncheckedCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type documentCreateOrConnectWithoutDocument_typeInput = {
@@ -704,6 +774,8 @@ export type documentCreateWithoutEnrolmentInput = {
   document_file?: Prisma.document_fileCreateNestedOneWithoutDocumentInput
   document_mrz?: Prisma.document_mrzCreateNestedOneWithoutDocumentInput
   document_ocr_result?: Prisma.document_ocr_resultCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentCreateNestedManyWithoutDocumentInput
 }
 
 export type documentUncheckedCreateWithoutEnrolmentInput = {
@@ -714,6 +786,8 @@ export type documentUncheckedCreateWithoutEnrolmentInput = {
   document_file?: Prisma.document_fileUncheckedCreateNestedOneWithoutDocumentInput
   document_mrz?: Prisma.document_mrzUncheckedCreateNestedOneWithoutDocumentInput
   document_ocr_result?: Prisma.document_ocr_resultUncheckedCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemUncheckedCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type documentCreateOrConnectWithoutEnrolmentInput = {
@@ -742,6 +816,134 @@ export type documentUpdateManyWithWhereWithoutEnrolmentInput = {
   data: Prisma.XOR<Prisma.documentUpdateManyMutationInput, Prisma.documentUncheckedUpdateManyWithoutEnrolmentInput>
 }
 
+export type documentCreateWithoutDocument_share_itemInput = {
+  id?: string
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  enrolment: Prisma.enrolmentCreateNestedOneWithoutDocumentInput
+  document_type: Prisma.document_typeCreateNestedOneWithoutDocumentInput
+  document_file?: Prisma.document_fileCreateNestedOneWithoutDocumentInput
+  document_mrz?: Prisma.document_mrzCreateNestedOneWithoutDocumentInput
+  document_ocr_result?: Prisma.document_ocr_resultCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentCreateNestedManyWithoutDocumentInput
+}
+
+export type documentUncheckedCreateWithoutDocument_share_itemInput = {
+  id?: string
+  enrolment_id: string
+  document_type_id: string
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  document_file?: Prisma.document_fileUncheckedCreateNestedOneWithoutDocumentInput
+  document_mrz?: Prisma.document_mrzUncheckedCreateNestedOneWithoutDocumentInput
+  document_ocr_result?: Prisma.document_ocr_resultUncheckedCreateNestedManyWithoutDocumentInput
+  shared_document?: Prisma.shared_documentUncheckedCreateNestedManyWithoutDocumentInput
+}
+
+export type documentCreateOrConnectWithoutDocument_share_itemInput = {
+  where: Prisma.documentWhereUniqueInput
+  create: Prisma.XOR<Prisma.documentCreateWithoutDocument_share_itemInput, Prisma.documentUncheckedCreateWithoutDocument_share_itemInput>
+}
+
+export type documentUpsertWithoutDocument_share_itemInput = {
+  update: Prisma.XOR<Prisma.documentUpdateWithoutDocument_share_itemInput, Prisma.documentUncheckedUpdateWithoutDocument_share_itemInput>
+  create: Prisma.XOR<Prisma.documentCreateWithoutDocument_share_itemInput, Prisma.documentUncheckedCreateWithoutDocument_share_itemInput>
+  where?: Prisma.documentWhereInput
+}
+
+export type documentUpdateToOneWithWhereWithoutDocument_share_itemInput = {
+  where?: Prisma.documentWhereInput
+  data: Prisma.XOR<Prisma.documentUpdateWithoutDocument_share_itemInput, Prisma.documentUncheckedUpdateWithoutDocument_share_itemInput>
+}
+
+export type documentUpdateWithoutDocument_share_itemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  enrolment?: Prisma.enrolmentUpdateOneRequiredWithoutDocumentNestedInput
+  document_type?: Prisma.document_typeUpdateOneRequiredWithoutDocumentNestedInput
+  document_file?: Prisma.document_fileUpdateOneWithoutDocumentNestedInput
+  document_mrz?: Prisma.document_mrzUpdateOneWithoutDocumentNestedInput
+  document_ocr_result?: Prisma.document_ocr_resultUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUpdateManyWithoutDocumentNestedInput
+}
+
+export type documentUncheckedUpdateWithoutDocument_share_itemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  enrolment_id?: Prisma.StringFieldUpdateOperationsInput | string
+  document_type_id?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  document_file?: Prisma.document_fileUncheckedUpdateOneWithoutDocumentNestedInput
+  document_mrz?: Prisma.document_mrzUncheckedUpdateOneWithoutDocumentNestedInput
+  document_ocr_result?: Prisma.document_ocr_resultUncheckedUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUncheckedUpdateManyWithoutDocumentNestedInput
+}
+
+export type documentCreateWithoutShared_documentInput = {
+  id?: string
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  enrolment: Prisma.enrolmentCreateNestedOneWithoutDocumentInput
+  document_type: Prisma.document_typeCreateNestedOneWithoutDocumentInput
+  document_file?: Prisma.document_fileCreateNestedOneWithoutDocumentInput
+  document_mrz?: Prisma.document_mrzCreateNestedOneWithoutDocumentInput
+  document_ocr_result?: Prisma.document_ocr_resultCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemCreateNestedManyWithoutDocumentInput
+}
+
+export type documentUncheckedCreateWithoutShared_documentInput = {
+  id?: string
+  enrolment_id: string
+  document_type_id: string
+  created_at?: Date | string
+  updated_at?: Date | string | null
+  document_file?: Prisma.document_fileUncheckedCreateNestedOneWithoutDocumentInput
+  document_mrz?: Prisma.document_mrzUncheckedCreateNestedOneWithoutDocumentInput
+  document_ocr_result?: Prisma.document_ocr_resultUncheckedCreateNestedManyWithoutDocumentInput
+  document_share_item?: Prisma.document_share_itemUncheckedCreateNestedManyWithoutDocumentInput
+}
+
+export type documentCreateOrConnectWithoutShared_documentInput = {
+  where: Prisma.documentWhereUniqueInput
+  create: Prisma.XOR<Prisma.documentCreateWithoutShared_documentInput, Prisma.documentUncheckedCreateWithoutShared_documentInput>
+}
+
+export type documentUpsertWithoutShared_documentInput = {
+  update: Prisma.XOR<Prisma.documentUpdateWithoutShared_documentInput, Prisma.documentUncheckedUpdateWithoutShared_documentInput>
+  create: Prisma.XOR<Prisma.documentCreateWithoutShared_documentInput, Prisma.documentUncheckedCreateWithoutShared_documentInput>
+  where?: Prisma.documentWhereInput
+}
+
+export type documentUpdateToOneWithWhereWithoutShared_documentInput = {
+  where?: Prisma.documentWhereInput
+  data: Prisma.XOR<Prisma.documentUpdateWithoutShared_documentInput, Prisma.documentUncheckedUpdateWithoutShared_documentInput>
+}
+
+export type documentUpdateWithoutShared_documentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  enrolment?: Prisma.enrolmentUpdateOneRequiredWithoutDocumentNestedInput
+  document_type?: Prisma.document_typeUpdateOneRequiredWithoutDocumentNestedInput
+  document_file?: Prisma.document_fileUpdateOneWithoutDocumentNestedInput
+  document_mrz?: Prisma.document_mrzUpdateOneWithoutDocumentNestedInput
+  document_ocr_result?: Prisma.document_ocr_resultUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUpdateManyWithoutDocumentNestedInput
+}
+
+export type documentUncheckedUpdateWithoutShared_documentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  enrolment_id?: Prisma.StringFieldUpdateOperationsInput | string
+  document_type_id?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  document_file?: Prisma.document_fileUncheckedUpdateOneWithoutDocumentNestedInput
+  document_mrz?: Prisma.document_mrzUncheckedUpdateOneWithoutDocumentNestedInput
+  document_ocr_result?: Prisma.document_ocr_resultUncheckedUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUncheckedUpdateManyWithoutDocumentNestedInput
+}
+
 export type documentCreateManyDocument_typeInput = {
   id?: string
   enrolment_id: string
@@ -757,6 +959,8 @@ export type documentUpdateWithoutDocument_typeInput = {
   document_file?: Prisma.document_fileUpdateOneWithoutDocumentNestedInput
   document_mrz?: Prisma.document_mrzUpdateOneWithoutDocumentNestedInput
   document_ocr_result?: Prisma.document_ocr_resultUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentUncheckedUpdateWithoutDocument_typeInput = {
@@ -767,6 +971,8 @@ export type documentUncheckedUpdateWithoutDocument_typeInput = {
   document_file?: Prisma.document_fileUncheckedUpdateOneWithoutDocumentNestedInput
   document_mrz?: Prisma.document_mrzUncheckedUpdateOneWithoutDocumentNestedInput
   document_ocr_result?: Prisma.document_ocr_resultUncheckedUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUncheckedUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentUncheckedUpdateManyWithoutDocument_typeInput = {
@@ -791,6 +997,8 @@ export type documentUpdateWithoutEnrolmentInput = {
   document_file?: Prisma.document_fileUpdateOneWithoutDocumentNestedInput
   document_mrz?: Prisma.document_mrzUpdateOneWithoutDocumentNestedInput
   document_ocr_result?: Prisma.document_ocr_resultUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentUncheckedUpdateWithoutEnrolmentInput = {
@@ -801,6 +1009,8 @@ export type documentUncheckedUpdateWithoutEnrolmentInput = {
   document_file?: Prisma.document_fileUncheckedUpdateOneWithoutDocumentNestedInput
   document_mrz?: Prisma.document_mrzUncheckedUpdateOneWithoutDocumentNestedInput
   document_ocr_result?: Prisma.document_ocr_resultUncheckedUpdateManyWithoutDocumentNestedInput
+  document_share_item?: Prisma.document_share_itemUncheckedUpdateManyWithoutDocumentNestedInput
+  shared_document?: Prisma.shared_documentUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type documentUncheckedUpdateManyWithoutEnrolmentInput = {
@@ -817,10 +1027,14 @@ export type documentUncheckedUpdateManyWithoutEnrolmentInput = {
 
 export type DocumentCountOutputType = {
   document_ocr_result: number
+  document_share_item: number
+  shared_document: number
 }
 
 export type DocumentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   document_ocr_result?: boolean | DocumentCountOutputTypeCountDocument_ocr_resultArgs
+  document_share_item?: boolean | DocumentCountOutputTypeCountDocument_share_itemArgs
+  shared_document?: boolean | DocumentCountOutputTypeCountShared_documentArgs
 }
 
 /**
@@ -840,6 +1054,20 @@ export type DocumentCountOutputTypeCountDocument_ocr_resultArgs<ExtArgs extends 
   where?: Prisma.document_ocr_resultWhereInput
 }
 
+/**
+ * DocumentCountOutputType without action
+ */
+export type DocumentCountOutputTypeCountDocument_share_itemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.document_share_itemWhereInput
+}
+
+/**
+ * DocumentCountOutputType without action
+ */
+export type DocumentCountOutputTypeCountShared_documentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.shared_documentWhereInput
+}
+
 
 export type documentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -852,6 +1080,8 @@ export type documentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   document_file?: boolean | Prisma.document$document_fileArgs<ExtArgs>
   document_mrz?: boolean | Prisma.document$document_mrzArgs<ExtArgs>
   document_ocr_result?: boolean | Prisma.document$document_ocr_resultArgs<ExtArgs>
+  document_share_item?: boolean | Prisma.document$document_share_itemArgs<ExtArgs>
+  shared_document?: boolean | Prisma.document$shared_documentArgs<ExtArgs>
   _count?: boolean | Prisma.DocumentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
 
@@ -890,6 +1120,8 @@ export type documentInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   document_file?: boolean | Prisma.document$document_fileArgs<ExtArgs>
   document_mrz?: boolean | Prisma.document$document_mrzArgs<ExtArgs>
   document_ocr_result?: boolean | Prisma.document$document_ocr_resultArgs<ExtArgs>
+  document_share_item?: boolean | Prisma.document$document_share_itemArgs<ExtArgs>
+  shared_document?: boolean | Prisma.document$shared_documentArgs<ExtArgs>
   _count?: boolean | Prisma.DocumentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type documentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -909,6 +1141,8 @@ export type $documentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     document_file: Prisma.$document_filePayload<ExtArgs> | null
     document_mrz: Prisma.$document_mrzPayload<ExtArgs> | null
     document_ocr_result: Prisma.$document_ocr_resultPayload<ExtArgs>[]
+    document_share_item: Prisma.$document_share_itemPayload<ExtArgs>[]
+    shared_document: Prisma.$shared_documentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1315,6 +1549,8 @@ export interface Prisma__documentClient<T, Null = never, ExtArgs extends runtime
   document_file<T extends Prisma.document$document_fileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.document$document_fileArgs<ExtArgs>>): Prisma.Prisma__document_fileClient<runtime.Types.Result.GetResult<Prisma.$document_filePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   document_mrz<T extends Prisma.document$document_mrzArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.document$document_mrzArgs<ExtArgs>>): Prisma.Prisma__document_mrzClient<runtime.Types.Result.GetResult<Prisma.$document_mrzPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   document_ocr_result<T extends Prisma.document$document_ocr_resultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.document$document_ocr_resultArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$document_ocr_resultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  document_share_item<T extends Prisma.document$document_share_itemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.document$document_share_itemArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$document_share_itemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shared_document<T extends Prisma.document$shared_documentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.document$shared_documentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$shared_documentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1809,6 +2045,54 @@ export type document$document_ocr_resultArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.Document_ocr_resultScalarFieldEnum | Prisma.Document_ocr_resultScalarFieldEnum[]
+}
+
+/**
+ * document.document_share_item
+ */
+export type document$document_share_itemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the document_share_item
+   */
+  select?: Prisma.document_share_itemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the document_share_item
+   */
+  omit?: Prisma.document_share_itemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.document_share_itemInclude<ExtArgs> | null
+  where?: Prisma.document_share_itemWhereInput
+  orderBy?: Prisma.document_share_itemOrderByWithRelationInput | Prisma.document_share_itemOrderByWithRelationInput[]
+  cursor?: Prisma.document_share_itemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Document_share_itemScalarFieldEnum | Prisma.Document_share_itemScalarFieldEnum[]
+}
+
+/**
+ * document.shared_document
+ */
+export type document$shared_documentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the shared_document
+   */
+  select?: Prisma.shared_documentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the shared_document
+   */
+  omit?: Prisma.shared_documentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.shared_documentInclude<ExtArgs> | null
+  where?: Prisma.shared_documentWhereInput
+  orderBy?: Prisma.shared_documentOrderByWithRelationInput | Prisma.shared_documentOrderByWithRelationInput[]
+  cursor?: Prisma.shared_documentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Shared_documentScalarFieldEnum | Prisma.Shared_documentScalarFieldEnum[]
 }
 
 /**

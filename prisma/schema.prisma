@@ -9,39 +9,37 @@ datasource db {
 }
 
 model User {
-  id            String    @id
-  name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  accounts      Account[]
-  agent         agent?
-  citizen       citizen?
-  sessions      Session[]
-
-  oauthclients       OauthClient[]
-  oauthrefreshtokens OauthRefreshToken[]
+  id                 String              @id
+  name               String
+  email              String              @unique
+  emailVerified      Boolean             @default(false)
+  image              String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  accounts           Account[]
+  agent              agent?
+  citizen            citizen?
   oauthaccesstokens  OauthAccessToken[]
+  oauthclients       OauthClient[]
   oauthconsents      OauthConsent[]
+  oauthrefreshtokens OauthRefreshToken[]
+  sessions           Session[]
 
   @@map("user")
 }
 
 model Session {
-  id        String   @id
-  expiresAt DateTime
-  token     String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  ipAddress String?
-  userAgent String?
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  oauthrefreshtokens OauthRefreshToken[]
+  id                 String              @id
+  expiresAt          DateTime
+  token              String              @unique
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  ipAddress          String?
+  userAgent          String?
+  userId             String
   oauthaccesstokens  OauthAccessToken[]
+  oauthrefreshtokens OauthRefreshToken[]
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@map("session")
@@ -137,9 +135,13 @@ model citizen {
   person                                                              person                @relation(fields: [person_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_citizen_person")
   user                                                                User?                 @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_citizen_user")
   citizen_activation                                                  citizen_activation?
+  document_share_document_share_owner_citizen_idTocitizen             document_share[]      @relation("document_share_owner_citizen_idTocitizen")
+  document_share_document_share_recipient_citizen_idTocitizen         document_share[]      @relation("document_share_recipient_citizen_idTocitizen")
   enrolment                                                           enrolment[]
   family_relationship_family_relationship_citizen_idTocitizen         family_relationship[] @relation("family_relationship_citizen_idTocitizen")
   family_relationship_family_relationship_related_citizen_idTocitizen family_relationship[] @relation("family_relationship_related_citizen_idTocitizen")
+  profile_share                                                       profile_share[]
+  shared_document                                                     shared_document[]
 }
 
 model commune {
@@ -200,12 +202,12 @@ model document {
   document_file       document_file?
   document_mrz        document_mrz?
   document_ocr_result document_ocr_result[]
+  document_share_item document_share_item[]
+  shared_document     shared_document[]
 
   @@index([document_type_id], map: "idx_document_document_type_id")
   @@index([enrolment_id], map: "idx_document_enrolment_id")
 }
-
-/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 
 model document_file {
   id                String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
@@ -229,8 +231,6 @@ model document_mrz {
   processed_at DateTime @default(now()) @db.Timestamptz(6)
   document     document @relation(fields: [document_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_document_mrz_document")
 }
-
-/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 
 model document_ocr_result {
   id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
@@ -274,8 +274,6 @@ model enrolment {
   face_biometric  face_biometric[]
 }
 
-/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
-
 model face_biometric {
   id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   enrolment_id    String    @db.Uuid
@@ -291,8 +289,6 @@ model face_biometric {
 
   @@index([enrolment_id], map: "idx_face_biometric_enrolment_id")
 }
-
-/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 
 model family_relationship {
   id                                                      String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
@@ -317,8 +313,6 @@ model fokontany {
 
   @@unique([commune_id, name], map: "uq_fokontany_commune_name")
 }
-
-/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 
 model person {
   id                  String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
@@ -350,8 +344,6 @@ model region {
   @@unique([country_id, name], map: "uq_region_country_name")
 }
 
-/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
-
 model citizen_activation {
   id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   citizen_id  String    @unique(map: "uq_citizen_activation_pending", where: raw("(consumed_at IS NULL)")) @db.Uuid
@@ -363,6 +355,262 @@ model citizen_activation {
   created_at  DateTime  @default(now()) @db.Timestamptz(6)
   consumed_at DateTime? @db.Timestamptz(6)
   citizen     citizen   @relation(fields: [citizen_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model Jwks {
+  id         String    @id
+  publicKey  String
+  privateKey String
+  createdAt  DateTime
+  expiresAt  DateTime?
+  alg        String?
+  crv        String?
+
+  @@map("jwks")
+}
+
+model OauthClient {
+  id                               String                @id
+  clientId                         String                @unique
+  clientSecret                     String?
+  clientDiscoveryId                String?
+  disabled                         Boolean?              @default(false)
+  skipConsent                      Boolean?
+  enableEndSession                 Boolean?
+  subjectType                      String?
+  scopes                           String[]
+  clientCredentialsScopes          String[]              @default([])
+  userId                           String?
+  createdAt                        DateTime?
+  updatedAt                        DateTime?
+  name                             String?
+  uri                              String?
+  icon                             String?
+  contacts                         String[]
+  tos                              String?
+  policy                           String?
+  softwareId                       String?
+  softwareVersion                  String?
+  softwareStatement                String?
+  redirectUris                     String[]
+  postLogoutRedirectUris           String[]
+  backchannelLogoutUri             String?
+  backchannelLogoutSessionRequired Boolean?
+  tokenEndpointAuthMethod          String?
+  applicationType                  String?
+  jwks                             String?
+  jwksUri                          String?
+  grantTypes                       String[]
+  responseTypes                    String[]
+  requirePKCE                      Boolean?
+  dpopBoundAccessTokens            Boolean?              @default(false)
+  referenceId                      String?
+  metadata                         Json?
+  oauthaccesstokens                OauthAccessToken[]
+  user                             User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  oauthclientresources             OauthClientResource[]
+  oauthconsents                    OauthConsent[]
+  oauthrefreshtokens               OauthRefreshToken[]
+
+  @@index([userId])
+  @@map("oauthClient")
+}
+
+model OauthResource {
+  id                            String                @id
+  identifier                    String                @unique
+  name                          String
+  accessTokenTtl                Int?
+  refreshTokenTtl               Int?
+  signingAlgorithm              String?
+  signingKeyId                  String?
+  allowedScopes                 String[]
+  customClaims                  Json?
+  dpopBoundAccessTokensRequired Boolean?              @default(false)
+  disabled                      Boolean?              @default(false)
+  createdAt                     DateTime?
+  updatedAt                     DateTime?
+  policyVersion                 Int?                  @default(1)
+  metadata                      Json?
+  oauthclientresources          OauthClientResource[]
+
+  @@map("oauthResource")
+}
+
+model OauthClientResource {
+  id            String        @id
+  clientId      String
+  resourceId    String
+  metadata      Json?
+  createdAt     DateTime?
+  oauthclient   OauthClient   @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  oauthresource OauthResource @relation(fields: [resourceId], references: [identifier], onDelete: Cascade)
+
+  @@unique([clientId, resourceId], map: "oauthClientResource_clientId_resourceId_uidx")
+  @@index([clientId])
+  @@index([resourceId])
+  @@map("oauthClientResource")
+}
+
+model OauthRefreshToken {
+  id                      String             @id
+  token                   String             @unique
+  clientId                String
+  sessionId               String?
+  userId                  String
+  referenceId             String?
+  authorizationCodeId     String?
+  resources               String[]
+  requestedUserInfoClaims String[]
+  expiresAt               DateTime
+  createdAt               DateTime
+  revoked                 DateTime?
+  rotatedAt               DateTime?
+  rotationReplayResponse  String?
+  rotationReplayExpiresAt DateTime?
+  authTime                DateTime?
+  confirmation            Json?
+  scopes                  String[]
+  oauthaccesstokens       OauthAccessToken[]
+  oauthclient             OauthClient        @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  session                 Session?           @relation(fields: [sessionId], references: [id])
+  user                    User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@index([sessionId])
+  @@index([userId])
+  @@index([authorizationCodeId])
+  @@map("oauthRefreshToken")
+}
+
+model OauthAccessToken {
+  id                      String             @id
+  token                   String             @unique
+  clientId                String
+  sessionId               String?
+  userId                  String?
+  referenceId             String?
+  authorizationCodeId     String?
+  resources               String[]
+  requestedUserInfoClaims String[]
+  refreshId               String?
+  expiresAt               DateTime
+  createdAt               DateTime
+  revoked                 DateTime?
+  confirmation            Json?
+  scopes                  String[]
+  oauthclient             OauthClient        @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  oauthrefreshtoken       OauthRefreshToken? @relation(fields: [refreshId], references: [id], onDelete: Cascade)
+  session                 Session?           @relation(fields: [sessionId], references: [id])
+  user                    User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@index([sessionId])
+  @@index([userId])
+  @@index([authorizationCodeId])
+  @@index([refreshId])
+  @@map("oauthAccessToken")
+}
+
+model OauthConsent {
+  id                      String      @id
+  clientId                String
+  userId                  String?
+  referenceId             String?
+  resources               String[]
+  requestedUserInfoClaims String[]
+  scopes                  String[]
+  createdAt               DateTime
+  updatedAt               DateTime
+  oauthclient             OauthClient @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  user                    User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@index([userId])
+  @@map("oauthConsent")
+}
+
+model OauthClientAssertion {
+  id        String   @id
+  expiresAt DateTime
+
+  @@map("oauthClientAssertion")
+}
+
+model DeviceCode {
+  id              String    @id
+  deviceCode      String    @unique(map: "deviceCode_deviceCode_uidx")
+  userCode        String    @unique(map: "deviceCode_userCode_uidx")
+  userId          String?
+  expiresAt       DateTime
+  status          String
+  lastPolledAt    DateTime?
+  pollingInterval Int?
+  clientId        String?
+  scope           String?
+  resources       String[]
+  oauthClientId   String?
+
+  @@map("deviceCode")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model document_share {
+  id                                                   String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  owner_citizen_id                                     String                @db.Uuid
+  recipient_citizen_id                                 String?               @db.Uuid
+  token_hash                                           String                @unique @db.VarChar(64)
+  expires_at                                           DateTime              @db.Timestamptz(6)
+  claimed_at                                           DateTime?             @db.Timestamptz(6)
+  revoked_at                                           DateTime?             @db.Timestamptz(6)
+  created_at                                           DateTime              @default(now()) @db.Timestamptz(6)
+  citizen_document_share_owner_citizen_idTocitizen     citizen               @relation("document_share_owner_citizen_idTocitizen", fields: [owner_citizen_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_document_share_owner")
+  citizen_document_share_recipient_citizen_idTocitizen citizen?              @relation("document_share_recipient_citizen_idTocitizen", fields: [recipient_citizen_id], references: [id], onUpdate: NoAction, map: "fk_document_share_recipient")
+  document_share_item                                  document_share_item[]
+  shared_document                                      shared_document[]
+
+  @@index([expires_at], map: "idx_document_share_expires")
+  @@index([owner_citizen_id], map: "idx_document_share_owner")
+  @@index([recipient_citizen_id], map: "idx_document_share_recipient")
+}
+
+model document_share_item {
+  share_id       String         @db.Uuid
+  document_id    String         @db.Uuid
+  document       document       @relation(fields: [document_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_document_share_item_document")
+  document_share document_share @relation(fields: [share_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_document_share_item_share")
+
+  @@id([share_id, document_id], map: "pk_document_share_item")
+  @@index([document_id], map: "idx_document_share_item_document")
+}
+
+model profile_share {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  citizen_id       String    @db.Uuid
+  token_hash       String    @unique @db.VarChar(64)
+  expires_at       DateTime  @db.Timestamptz(6)
+  revoked_at       DateTime? @db.Timestamptz(6)
+  last_accessed_at DateTime? @db.Timestamptz(6)
+  created_at       DateTime  @default(now()) @db.Timestamptz(6)
+  citizen          citizen   @relation(fields: [citizen_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_profile_share_citizen")
+
+  @@index([citizen_id], map: "idx_profile_share_citizen")
+  @@index([expires_at], map: "idx_profile_share_expires")
+}
+
+model shared_document {
+  id                   String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  document_id          String         @db.Uuid
+  recipient_citizen_id String         @db.Uuid
+  source_share_id      String         @db.Uuid
+  received_at          DateTime       @default(now()) @db.Timestamptz(6)
+  document             document       @relation(fields: [document_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_shared_document_document")
+  citizen              citizen        @relation(fields: [recipient_citizen_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_shared_document_recipient")
+  document_share       document_share @relation(fields: [source_share_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_shared_document_source_share")
+
+  @@unique([document_id, recipient_citizen_id], map: "uq_shared_document_recipient")
+  @@index([recipient_citizen_id], map: "idx_shared_document_recipient")
+  @@index([source_share_id], map: "idx_shared_document_source")
 }
 
 enum contact_type {
@@ -412,207 +660,4 @@ enum sync_status {
   PENDING
   SYNCED
   FAILED
-}
-
-model Jwks {
-  id         String    @id
-  publicKey  String
-  privateKey String
-  createdAt  DateTime
-  expiresAt  DateTime?
-  alg        String?
-  crv        String?
-
-  @@map("jwks")
-}
-
-model OauthClient {
-  id                               String                @id
-  clientId                         String
-  clientSecret                     String?
-  clientDiscoveryId                String?
-  disabled                         Boolean?              @default(false)
-  skipConsent                      Boolean?
-  enableEndSession                 Boolean?
-  subjectType                      String?
-  scopes                           String[]
-  clientCredentialsScopes          String[]              @default([])
-  userId                           String?
-  user                             User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt                        DateTime?
-  updatedAt                        DateTime?
-  name                             String?
-  uri                              String?
-  icon                             String?
-  contacts                         String[]
-  tos                              String?
-  policy                           String?
-  softwareId                       String?
-  softwareVersion                  String?
-  softwareStatement                String?
-  redirectUris                     String[]
-  postLogoutRedirectUris           String[]
-  backchannelLogoutUri             String?
-  backchannelLogoutSessionRequired Boolean?
-  tokenEndpointAuthMethod          String?
-  applicationType                  String?
-  jwks                             String?
-  jwksUri                          String?
-  grantTypes                       String[]
-  responseTypes                    String[]
-  requirePKCE                      Boolean?
-  dpopBoundAccessTokens            Boolean?              @default(false)
-  referenceId                      String?
-  metadata                         Json?
-  oauthclientresources             OauthClientResource[]
-  oauthrefreshtokens               OauthRefreshToken[]
-  oauthaccesstokens                OauthAccessToken[]
-  oauthconsents                    OauthConsent[]
-
-  @@unique([clientId])
-  @@index([userId])
-  @@map("oauthClient")
-}
-
-model OauthResource {
-  id                            String                @id
-  identifier                    String
-  name                          String
-  accessTokenTtl                Int?
-  refreshTokenTtl               Int?
-  signingAlgorithm              String?
-  signingKeyId                  String?
-  allowedScopes                 String[]
-  customClaims                  Json?
-  dpopBoundAccessTokensRequired Boolean?              @default(false)
-  disabled                      Boolean?              @default(false)
-  createdAt                     DateTime?
-  updatedAt                     DateTime?
-  policyVersion                 Int?                  @default(1)
-  metadata                      Json?
-  oauthclientresources          OauthClientResource[]
-
-  @@unique([identifier])
-  @@map("oauthResource")
-}
-
-model OauthClientResource {
-  id            String        @id
-  clientId      String
-  oauthclient   OauthClient   @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
-  resourceId    String
-  oauthresource OauthResource @relation(fields: [resourceId], references: [identifier], onDelete: Cascade)
-  metadata      Json?
-  createdAt     DateTime?
-
-  @@unique([clientId, resourceId], map: "oauthClientResource_clientId_resourceId_uidx")
-  @@index([clientId])
-  @@index([resourceId])
-  @@map("oauthClientResource")
-}
-
-model OauthRefreshToken {
-  id                      String             @id
-  token                   String
-  clientId                String
-  oauthclient             OauthClient        @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
-  sessionId               String?
-  session                 Session?           @relation(fields: [sessionId], references: [id], onDelete: SetNull)
-  userId                  String
-  user                    User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  referenceId             String?
-  authorizationCodeId     String?
-  resources               String[]
-  requestedUserInfoClaims String[]
-  expiresAt               DateTime
-  createdAt               DateTime
-  revoked                 DateTime?
-  rotatedAt               DateTime?
-  rotationReplayResponse  String?
-  rotationReplayExpiresAt DateTime?
-  authTime                DateTime?
-  confirmation            Json?
-  scopes                  String[]
-  oauthaccesstokens       OauthAccessToken[]
-
-  @@unique([token])
-  @@index([clientId])
-  @@index([sessionId])
-  @@index([userId])
-  @@index([authorizationCodeId])
-  @@map("oauthRefreshToken")
-}
-
-model OauthAccessToken {
-  id                      String             @id
-  token                   String
-  clientId                String
-  oauthclient             OauthClient        @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
-  sessionId               String?
-  session                 Session?           @relation(fields: [sessionId], references: [id], onDelete: SetNull)
-  userId                  String?
-  user                    User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  referenceId             String?
-  authorizationCodeId     String?
-  resources               String[]
-  requestedUserInfoClaims String[]
-  refreshId               String?
-  oauthrefreshtoken       OauthRefreshToken? @relation(fields: [refreshId], references: [id], onDelete: Cascade)
-  expiresAt               DateTime
-  createdAt               DateTime
-  revoked                 DateTime?
-  confirmation            Json?
-  scopes                  String[]
-
-  @@unique([token])
-  @@index([clientId])
-  @@index([sessionId])
-  @@index([userId])
-  @@index([authorizationCodeId])
-  @@index([refreshId])
-  @@map("oauthAccessToken")
-}
-
-model OauthConsent {
-  id                      String      @id
-  clientId                String
-  oauthclient             OauthClient @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
-  userId                  String?
-  user                    User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  referenceId             String?
-  resources               String[]
-  requestedUserInfoClaims String[]
-  scopes                  String[]
-  createdAt               DateTime
-  updatedAt               DateTime
-
-  @@index([clientId])
-  @@index([userId])
-  @@map("oauthConsent")
-}
-
-model OauthClientAssertion {
-  id        String   @id
-  expiresAt DateTime
-
-  @@map("oauthClientAssertion")
-}
-
-model DeviceCode {
-  id              String    @id
-  deviceCode      String
-  userCode        String
-  userId          String?
-  expiresAt       DateTime
-  status          String
-  lastPolledAt    DateTime?
-  pollingInterval Int?
-  clientId        String?
-  scope           String?
-  resources       String[]
-  oauthClientId   String?
-
-  @@unique([deviceCode], map: "deviceCode_deviceCode_uidx")
-  @@unique([userCode], map: "deviceCode_userCode_uidx")
-  @@map("deviceCode")
 }

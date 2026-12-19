@@ -84,7 +84,11 @@ export const ModelName = {
   OauthAccessToken: 'OauthAccessToken',
   OauthConsent: 'OauthConsent',
   OauthClientAssertion: 'OauthClientAssertion',
-  DeviceCode: 'DeviceCode'
+  DeviceCode: 'DeviceCode',
+  document_share: 'document_share',
+  document_share_item: 'document_share_item',
+  profile_share: 'profile_share',
+  shared_document: 'shared_document'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -602,6 +606,52 @@ export const DeviceCodeScalarFieldEnum = {
 } as const
 
 export type DeviceCodeScalarFieldEnum = (typeof DeviceCodeScalarFieldEnum)[keyof typeof DeviceCodeScalarFieldEnum]
+
+
+export const Document_shareScalarFieldEnum = {
+  id: 'id',
+  owner_citizen_id: 'owner_citizen_id',
+  recipient_citizen_id: 'recipient_citizen_id',
+  token_hash: 'token_hash',
+  expires_at: 'expires_at',
+  claimed_at: 'claimed_at',
+  revoked_at: 'revoked_at',
+  created_at: 'created_at'
+} as const
+
+export type Document_shareScalarFieldEnum = (typeof Document_shareScalarFieldEnum)[keyof typeof Document_shareScalarFieldEnum]
+
+
+export const Document_share_itemScalarFieldEnum = {
+  share_id: 'share_id',
+  document_id: 'document_id'
+} as const
+
+export type Document_share_itemScalarFieldEnum = (typeof Document_share_itemScalarFieldEnum)[keyof typeof Document_share_itemScalarFieldEnum]
+
+
+export const Profile_shareScalarFieldEnum = {
+  id: 'id',
+  citizen_id: 'citizen_id',
+  token_hash: 'token_hash',
+  expires_at: 'expires_at',
+  revoked_at: 'revoked_at',
+  last_accessed_at: 'last_accessed_at',
+  created_at: 'created_at'
+} as const
+
+export type Profile_shareScalarFieldEnum = (typeof Profile_shareScalarFieldEnum)[keyof typeof Profile_shareScalarFieldEnum]
+
+
+export const Shared_documentScalarFieldEnum = {
+  id: 'id',
+  document_id: 'document_id',
+  recipient_citizen_id: 'recipient_citizen_id',
+  source_share_id: 'source_share_id',
+  received_at: 'received_at'
+} as const
+
+export type Shared_documentScalarFieldEnum = (typeof Shared_documentScalarFieldEnum)[keyof typeof Shared_documentScalarFieldEnum]
 
 
 export const SortOrder = {

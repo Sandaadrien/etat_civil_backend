@@ -398,11 +398,11 @@ export type OauthClientWhereInput = {
   dpopBoundAccessTokens?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
   referenceId?: Prisma.StringNullableFilter<"OauthClient"> | string | null
   metadata?: Prisma.JsonNullableFilter<"OauthClient">
+  oauthaccesstokens?: Prisma.OauthAccessTokenListRelationFilter
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   oauthclientresources?: Prisma.OauthClientResourceListRelationFilter
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenListRelationFilter
-  oauthaccesstokens?: Prisma.OauthAccessTokenListRelationFilter
   oauthconsents?: Prisma.OauthConsentListRelationFilter
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenListRelationFilter
 }
 
 export type OauthClientOrderByWithRelationInput = {
@@ -442,11 +442,11 @@ export type OauthClientOrderByWithRelationInput = {
   dpopBoundAccessTokens?: Prisma.SortOrderInput | Prisma.SortOrder
   referenceId?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
+  oauthaccesstokens?: Prisma.OauthAccessTokenOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   oauthclientresources?: Prisma.OauthClientResourceOrderByRelationAggregateInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenOrderByRelationAggregateInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenOrderByRelationAggregateInput
   oauthconsents?: Prisma.OauthConsentOrderByRelationAggregateInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenOrderByRelationAggregateInput
 }
 
 export type OauthClientWhereUniqueInput = Prisma.AtLeast<{
@@ -489,11 +489,11 @@ export type OauthClientWhereUniqueInput = Prisma.AtLeast<{
   dpopBoundAccessTokens?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
   referenceId?: Prisma.StringNullableFilter<"OauthClient"> | string | null
   metadata?: Prisma.JsonNullableFilter<"OauthClient">
+  oauthaccesstokens?: Prisma.OauthAccessTokenListRelationFilter
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   oauthclientresources?: Prisma.OauthClientResourceListRelationFilter
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenListRelationFilter
-  oauthaccesstokens?: Prisma.OauthAccessTokenListRelationFilter
   oauthconsents?: Prisma.OauthConsentListRelationFilter
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenListRelationFilter
 }, "id" | "clientId">
 
 export type OauthClientOrderByWithAggregationInput = {
@@ -616,11 +616,11 @@ export type OauthClientCreateInput = {
   dpopBoundAccessTokens?: boolean | null
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthclientInput
   user?: Prisma.UserCreateNestedOneWithoutOauthclientsInput
   oauthclientresources?: Prisma.OauthClientResourceCreateNestedManyWithoutOauthclientInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutOauthclientInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthclientInput
   oauthconsents?: Prisma.OauthConsentCreateNestedManyWithoutOauthclientInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutOauthclientInput
 }
 
 export type OauthClientUncheckedCreateInput = {
@@ -660,10 +660,10 @@ export type OauthClientUncheckedCreateInput = {
   dpopBoundAccessTokens?: boolean | null
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  oauthclientresources?: Prisma.OauthClientResourceUncheckedCreateNestedManyWithoutOauthclientInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutOauthclientInput
   oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutOauthclientInput
+  oauthclientresources?: Prisma.OauthClientResourceUncheckedCreateNestedManyWithoutOauthclientInput
   oauthconsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutOauthclientInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutOauthclientInput
 }
 
 export type OauthClientUpdateInput = {
@@ -702,11 +702,11 @@ export type OauthClientUpdateInput = {
   dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthclientNestedInput
   user?: Prisma.UserUpdateOneWithoutOauthclientsNestedInput
   oauthclientresources?: Prisma.OauthClientResourceUpdateManyWithoutOauthclientNestedInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUpdateManyWithoutOauthclientNestedInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthclientNestedInput
   oauthconsents?: Prisma.OauthConsentUpdateManyWithoutOauthclientNestedInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUpdateManyWithoutOauthclientNestedInput
 }
 
 export type OauthClientUncheckedUpdateInput = {
@@ -746,10 +746,10 @@ export type OauthClientUncheckedUpdateInput = {
   dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  oauthclientresources?: Prisma.OauthClientResourceUncheckedUpdateManyWithoutOauthclientNestedInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutOauthclientNestedInput
+  oauthclientresources?: Prisma.OauthClientResourceUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthconsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutOauthclientNestedInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutOauthclientNestedInput
 }
 
 export type OauthClientCreateManyInput = {
@@ -1193,10 +1193,10 @@ export type OauthClientCreateWithoutUserInput = {
   dpopBoundAccessTokens?: boolean | null
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  oauthclientresources?: Prisma.OauthClientResourceCreateNestedManyWithoutOauthclientInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutOauthclientInput
   oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthclientInput
+  oauthclientresources?: Prisma.OauthClientResourceCreateNestedManyWithoutOauthclientInput
   oauthconsents?: Prisma.OauthConsentCreateNestedManyWithoutOauthclientInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutOauthclientInput
 }
 
 export type OauthClientUncheckedCreateWithoutUserInput = {
@@ -1235,10 +1235,10 @@ export type OauthClientUncheckedCreateWithoutUserInput = {
   dpopBoundAccessTokens?: boolean | null
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  oauthclientresources?: Prisma.OauthClientResourceUncheckedCreateNestedManyWithoutOauthclientInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutOauthclientInput
   oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutOauthclientInput
+  oauthclientresources?: Prisma.OauthClientResourceUncheckedCreateNestedManyWithoutOauthclientInput
   oauthconsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutOauthclientInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutOauthclientInput
 }
 
 export type OauthClientCreateOrConnectWithoutUserInput = {
@@ -1345,10 +1345,10 @@ export type OauthClientCreateWithoutOauthclientresourcesInput = {
   dpopBoundAccessTokens?: boolean | null
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  user?: Prisma.UserCreateNestedOneWithoutOauthclientsInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutOauthclientInput
   oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthclientInput
+  user?: Prisma.UserCreateNestedOneWithoutOauthclientsInput
   oauthconsents?: Prisma.OauthConsentCreateNestedManyWithoutOauthclientInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutOauthclientInput
 }
 
 export type OauthClientUncheckedCreateWithoutOauthclientresourcesInput = {
@@ -1388,9 +1388,9 @@ export type OauthClientUncheckedCreateWithoutOauthclientresourcesInput = {
   dpopBoundAccessTokens?: boolean | null
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutOauthclientInput
   oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutOauthclientInput
   oauthconsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutOauthclientInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutOauthclientInput
 }
 
 export type OauthClientCreateOrConnectWithoutOauthclientresourcesInput = {
@@ -1445,10 +1445,10 @@ export type OauthClientUpdateWithoutOauthclientresourcesInput = {
   dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  user?: Prisma.UserUpdateOneWithoutOauthclientsNestedInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUpdateManyWithoutOauthclientNestedInput
   oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthclientNestedInput
+  user?: Prisma.UserUpdateOneWithoutOauthclientsNestedInput
   oauthconsents?: Prisma.OauthConsentUpdateManyWithoutOauthclientNestedInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUpdateManyWithoutOauthclientNestedInput
 }
 
 export type OauthClientUncheckedUpdateWithoutOauthclientresourcesInput = {
@@ -1488,9 +1488,9 @@ export type OauthClientUncheckedUpdateWithoutOauthclientresourcesInput = {
   dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthconsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutOauthclientNestedInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutOauthclientNestedInput
 }
 
 export type OauthClientCreateWithoutOauthrefreshtokensInput = {
@@ -1529,9 +1529,9 @@ export type OauthClientCreateWithoutOauthrefreshtokensInput = {
   dpopBoundAccessTokens?: boolean | null
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthclientInput
   user?: Prisma.UserCreateNestedOneWithoutOauthclientsInput
   oauthclientresources?: Prisma.OauthClientResourceCreateNestedManyWithoutOauthclientInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthclientInput
   oauthconsents?: Prisma.OauthConsentCreateNestedManyWithoutOauthclientInput
 }
 
@@ -1572,8 +1572,8 @@ export type OauthClientUncheckedCreateWithoutOauthrefreshtokensInput = {
   dpopBoundAccessTokens?: boolean | null
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  oauthclientresources?: Prisma.OauthClientResourceUncheckedCreateNestedManyWithoutOauthclientInput
   oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutOauthclientInput
+  oauthclientresources?: Prisma.OauthClientResourceUncheckedCreateNestedManyWithoutOauthclientInput
   oauthconsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutOauthclientInput
 }
 
@@ -1629,9 +1629,9 @@ export type OauthClientUpdateWithoutOauthrefreshtokensInput = {
   dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthclientNestedInput
   user?: Prisma.UserUpdateOneWithoutOauthclientsNestedInput
   oauthclientresources?: Prisma.OauthClientResourceUpdateManyWithoutOauthclientNestedInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthclientNestedInput
   oauthconsents?: Prisma.OauthConsentUpdateManyWithoutOauthclientNestedInput
 }
 
@@ -1672,8 +1672,8 @@ export type OauthClientUncheckedUpdateWithoutOauthrefreshtokensInput = {
   dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  oauthclientresources?: Prisma.OauthClientResourceUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutOauthclientNestedInput
+  oauthclientresources?: Prisma.OauthClientResourceUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthconsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutOauthclientNestedInput
 }
 
@@ -1715,8 +1715,8 @@ export type OauthClientCreateWithoutOauthaccesstokensInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   user?: Prisma.UserCreateNestedOneWithoutOauthclientsInput
   oauthclientresources?: Prisma.OauthClientResourceCreateNestedManyWithoutOauthclientInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutOauthclientInput
   oauthconsents?: Prisma.OauthConsentCreateNestedManyWithoutOauthclientInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutOauthclientInput
 }
 
 export type OauthClientUncheckedCreateWithoutOauthaccesstokensInput = {
@@ -1757,8 +1757,8 @@ export type OauthClientUncheckedCreateWithoutOauthaccesstokensInput = {
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   oauthclientresources?: Prisma.OauthClientResourceUncheckedCreateNestedManyWithoutOauthclientInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutOauthclientInput
   oauthconsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutOauthclientInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutOauthclientInput
 }
 
 export type OauthClientCreateOrConnectWithoutOauthaccesstokensInput = {
@@ -1815,8 +1815,8 @@ export type OauthClientUpdateWithoutOauthaccesstokensInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   user?: Prisma.UserUpdateOneWithoutOauthclientsNestedInput
   oauthclientresources?: Prisma.OauthClientResourceUpdateManyWithoutOauthclientNestedInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUpdateManyWithoutOauthclientNestedInput
   oauthconsents?: Prisma.OauthConsentUpdateManyWithoutOauthclientNestedInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUpdateManyWithoutOauthclientNestedInput
 }
 
 export type OauthClientUncheckedUpdateWithoutOauthaccesstokensInput = {
@@ -1857,8 +1857,8 @@ export type OauthClientUncheckedUpdateWithoutOauthaccesstokensInput = {
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   oauthclientresources?: Prisma.OauthClientResourceUncheckedUpdateManyWithoutOauthclientNestedInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthconsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutOauthclientNestedInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutOauthclientNestedInput
 }
 
 export type OauthClientCreateWithoutOauthconsentsInput = {
@@ -1897,10 +1897,10 @@ export type OauthClientCreateWithoutOauthconsentsInput = {
   dpopBoundAccessTokens?: boolean | null
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthclientInput
   user?: Prisma.UserCreateNestedOneWithoutOauthclientsInput
   oauthclientresources?: Prisma.OauthClientResourceCreateNestedManyWithoutOauthclientInput
   oauthrefreshtokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutOauthclientInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthclientInput
 }
 
 export type OauthClientUncheckedCreateWithoutOauthconsentsInput = {
@@ -1940,9 +1940,9 @@ export type OauthClientUncheckedCreateWithoutOauthconsentsInput = {
   dpopBoundAccessTokens?: boolean | null
   referenceId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutOauthclientInput
   oauthclientresources?: Prisma.OauthClientResourceUncheckedCreateNestedManyWithoutOauthclientInput
   oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutOauthclientInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutOauthclientInput
 }
 
 export type OauthClientCreateOrConnectWithoutOauthconsentsInput = {
@@ -1997,10 +1997,10 @@ export type OauthClientUpdateWithoutOauthconsentsInput = {
   dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthclientNestedInput
   user?: Prisma.UserUpdateOneWithoutOauthclientsNestedInput
   oauthclientresources?: Prisma.OauthClientResourceUpdateManyWithoutOauthclientNestedInput
   oauthrefreshtokens?: Prisma.OauthRefreshTokenUpdateManyWithoutOauthclientNestedInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthclientNestedInput
 }
 
 export type OauthClientUncheckedUpdateWithoutOauthconsentsInput = {
@@ -2040,9 +2040,9 @@ export type OauthClientUncheckedUpdateWithoutOauthconsentsInput = {
   dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthclientresources?: Prisma.OauthClientResourceUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutOauthclientNestedInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutOauthclientNestedInput
 }
 
 export type OauthClientCreateManyUserInput = {
@@ -2119,10 +2119,10 @@ export type OauthClientUpdateWithoutUserInput = {
   dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  oauthclientresources?: Prisma.OauthClientResourceUpdateManyWithoutOauthclientNestedInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUpdateManyWithoutOauthclientNestedInput
   oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthclientNestedInput
+  oauthclientresources?: Prisma.OauthClientResourceUpdateManyWithoutOauthclientNestedInput
   oauthconsents?: Prisma.OauthConsentUpdateManyWithoutOauthclientNestedInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUpdateManyWithoutOauthclientNestedInput
 }
 
 export type OauthClientUncheckedUpdateWithoutUserInput = {
@@ -2161,10 +2161,10 @@ export type OauthClientUncheckedUpdateWithoutUserInput = {
   dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  oauthclientresources?: Prisma.OauthClientResourceUncheckedUpdateManyWithoutOauthclientNestedInput
-  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthaccesstokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutOauthclientNestedInput
+  oauthclientresources?: Prisma.OauthClientResourceUncheckedUpdateManyWithoutOauthclientNestedInput
   oauthconsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutOauthclientNestedInput
+  oauthrefreshtokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutOauthclientNestedInput
 }
 
 export type OauthClientUncheckedUpdateManyWithoutUserInput = {
@@ -2211,17 +2211,17 @@ export type OauthClientUncheckedUpdateManyWithoutUserInput = {
  */
 
 export type OauthClientCountOutputType = {
-  oauthclientresources: number
-  oauthrefreshtokens: number
   oauthaccesstokens: number
+  oauthclientresources: number
   oauthconsents: number
+  oauthrefreshtokens: number
 }
 
 export type OauthClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  oauthclientresources?: boolean | OauthClientCountOutputTypeCountOauthclientresourcesArgs
-  oauthrefreshtokens?: boolean | OauthClientCountOutputTypeCountOauthrefreshtokensArgs
   oauthaccesstokens?: boolean | OauthClientCountOutputTypeCountOauthaccesstokensArgs
+  oauthclientresources?: boolean | OauthClientCountOutputTypeCountOauthclientresourcesArgs
   oauthconsents?: boolean | OauthClientCountOutputTypeCountOauthconsentsArgs
+  oauthrefreshtokens?: boolean | OauthClientCountOutputTypeCountOauthrefreshtokensArgs
 }
 
 /**
@@ -2237,20 +2237,6 @@ export type OauthClientCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.
 /**
  * OauthClientCountOutputType without action
  */
-export type OauthClientCountOutputTypeCountOauthclientresourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OauthClientResourceWhereInput
-}
-
-/**
- * OauthClientCountOutputType without action
- */
-export type OauthClientCountOutputTypeCountOauthrefreshtokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OauthRefreshTokenWhereInput
-}
-
-/**
- * OauthClientCountOutputType without action
- */
 export type OauthClientCountOutputTypeCountOauthaccesstokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OauthAccessTokenWhereInput
 }
@@ -2258,8 +2244,22 @@ export type OauthClientCountOutputTypeCountOauthaccesstokensArgs<ExtArgs extends
 /**
  * OauthClientCountOutputType without action
  */
+export type OauthClientCountOutputTypeCountOauthclientresourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OauthClientResourceWhereInput
+}
+
+/**
+ * OauthClientCountOutputType without action
+ */
 export type OauthClientCountOutputTypeCountOauthconsentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OauthConsentWhereInput
+}
+
+/**
+ * OauthClientCountOutputType without action
+ */
+export type OauthClientCountOutputTypeCountOauthrefreshtokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OauthRefreshTokenWhereInput
 }
 
 
@@ -2300,11 +2300,11 @@ export type OauthClientSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   dpopBoundAccessTokens?: boolean
   referenceId?: boolean
   metadata?: boolean
+  oauthaccesstokens?: boolean | Prisma.OauthClient$oauthaccesstokensArgs<ExtArgs>
   user?: boolean | Prisma.OauthClient$userArgs<ExtArgs>
   oauthclientresources?: boolean | Prisma.OauthClient$oauthclientresourcesArgs<ExtArgs>
-  oauthrefreshtokens?: boolean | Prisma.OauthClient$oauthrefreshtokensArgs<ExtArgs>
-  oauthaccesstokens?: boolean | Prisma.OauthClient$oauthaccesstokensArgs<ExtArgs>
   oauthconsents?: boolean | Prisma.OauthClient$oauthconsentsArgs<ExtArgs>
+  oauthrefreshtokens?: boolean | Prisma.OauthClient$oauthrefreshtokensArgs<ExtArgs>
   _count?: boolean | Prisma.OauthClientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["oauthClient"]>
 
@@ -2429,11 +2429,11 @@ export type OauthClientSelectScalar = {
 
 export type OauthClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "clientSecret" | "clientDiscoveryId" | "disabled" | "skipConsent" | "enableEndSession" | "subjectType" | "scopes" | "clientCredentialsScopes" | "userId" | "createdAt" | "updatedAt" | "name" | "uri" | "icon" | "contacts" | "tos" | "policy" | "softwareId" | "softwareVersion" | "softwareStatement" | "redirectUris" | "postLogoutRedirectUris" | "backchannelLogoutUri" | "backchannelLogoutSessionRequired" | "tokenEndpointAuthMethod" | "applicationType" | "jwks" | "jwksUri" | "grantTypes" | "responseTypes" | "requirePKCE" | "dpopBoundAccessTokens" | "referenceId" | "metadata", ExtArgs["result"]["oauthClient"]>
 export type OauthClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  oauthaccesstokens?: boolean | Prisma.OauthClient$oauthaccesstokensArgs<ExtArgs>
   user?: boolean | Prisma.OauthClient$userArgs<ExtArgs>
   oauthclientresources?: boolean | Prisma.OauthClient$oauthclientresourcesArgs<ExtArgs>
-  oauthrefreshtokens?: boolean | Prisma.OauthClient$oauthrefreshtokensArgs<ExtArgs>
-  oauthaccesstokens?: boolean | Prisma.OauthClient$oauthaccesstokensArgs<ExtArgs>
   oauthconsents?: boolean | Prisma.OauthClient$oauthconsentsArgs<ExtArgs>
+  oauthrefreshtokens?: boolean | Prisma.OauthClient$oauthrefreshtokensArgs<ExtArgs>
   _count?: boolean | Prisma.OauthClientCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OauthClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2446,11 +2446,11 @@ export type OauthClientIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type $OauthClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "OauthClient"
   objects: {
+    oauthaccesstokens: Prisma.$OauthAccessTokenPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs> | null
     oauthclientresources: Prisma.$OauthClientResourcePayload<ExtArgs>[]
-    oauthrefreshtokens: Prisma.$OauthRefreshTokenPayload<ExtArgs>[]
-    oauthaccesstokens: Prisma.$OauthAccessTokenPayload<ExtArgs>[]
     oauthconsents: Prisma.$OauthConsentPayload<ExtArgs>[]
+    oauthrefreshtokens: Prisma.$OauthRefreshTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2883,11 +2883,11 @@ readonly fields: OauthClientFieldRefs;
  */
 export interface Prisma__OauthClientClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  oauthaccesstokens<T extends Prisma.OauthClient$oauthaccesstokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthClient$oauthaccesstokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OauthAccessTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.OauthClient$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthClient$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   oauthclientresources<T extends Prisma.OauthClient$oauthclientresourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthClient$oauthclientresourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OauthClientResourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  oauthrefreshtokens<T extends Prisma.OauthClient$oauthrefreshtokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthClient$oauthrefreshtokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OauthRefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  oauthaccesstokens<T extends Prisma.OauthClient$oauthaccesstokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthClient$oauthaccesstokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OauthAccessTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   oauthconsents<T extends Prisma.OauthClient$oauthconsentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthClient$oauthconsentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OauthConsentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  oauthrefreshtokens<T extends Prisma.OauthClient$oauthrefreshtokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthClient$oauthrefreshtokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OauthRefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3354,6 +3354,30 @@ export type OauthClientDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * OauthClient.oauthaccesstokens
+ */
+export type OauthClient$oauthaccesstokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OauthAccessToken
+   */
+  select?: Prisma.OauthAccessTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OauthAccessToken
+   */
+  omit?: Prisma.OauthAccessTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OauthAccessTokenInclude<ExtArgs> | null
+  where?: Prisma.OauthAccessTokenWhereInput
+  orderBy?: Prisma.OauthAccessTokenOrderByWithRelationInput | Prisma.OauthAccessTokenOrderByWithRelationInput[]
+  cursor?: Prisma.OauthAccessTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OauthAccessTokenScalarFieldEnum | Prisma.OauthAccessTokenScalarFieldEnum[]
+}
+
+/**
  * OauthClient.user
  */
 export type OauthClient$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3397,54 +3421,6 @@ export type OauthClient$oauthclientresourcesArgs<ExtArgs extends runtime.Types.E
 }
 
 /**
- * OauthClient.oauthrefreshtokens
- */
-export type OauthClient$oauthrefreshtokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the OauthRefreshToken
-   */
-  select?: Prisma.OauthRefreshTokenSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the OauthRefreshToken
-   */
-  omit?: Prisma.OauthRefreshTokenOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OauthRefreshTokenInclude<ExtArgs> | null
-  where?: Prisma.OauthRefreshTokenWhereInput
-  orderBy?: Prisma.OauthRefreshTokenOrderByWithRelationInput | Prisma.OauthRefreshTokenOrderByWithRelationInput[]
-  cursor?: Prisma.OauthRefreshTokenWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.OauthRefreshTokenScalarFieldEnum | Prisma.OauthRefreshTokenScalarFieldEnum[]
-}
-
-/**
- * OauthClient.oauthaccesstokens
- */
-export type OauthClient$oauthaccesstokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the OauthAccessToken
-   */
-  select?: Prisma.OauthAccessTokenSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the OauthAccessToken
-   */
-  omit?: Prisma.OauthAccessTokenOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OauthAccessTokenInclude<ExtArgs> | null
-  where?: Prisma.OauthAccessTokenWhereInput
-  orderBy?: Prisma.OauthAccessTokenOrderByWithRelationInput | Prisma.OauthAccessTokenOrderByWithRelationInput[]
-  cursor?: Prisma.OauthAccessTokenWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.OauthAccessTokenScalarFieldEnum | Prisma.OauthAccessTokenScalarFieldEnum[]
-}
-
-/**
  * OauthClient.oauthconsents
  */
 export type OauthClient$oauthconsentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3466,6 +3442,30 @@ export type OauthClient$oauthconsentsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.OauthConsentScalarFieldEnum | Prisma.OauthConsentScalarFieldEnum[]
+}
+
+/**
+ * OauthClient.oauthrefreshtokens
+ */
+export type OauthClient$oauthrefreshtokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OauthRefreshToken
+   */
+  select?: Prisma.OauthRefreshTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OauthRefreshToken
+   */
+  omit?: Prisma.OauthRefreshTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OauthRefreshTokenInclude<ExtArgs> | null
+  where?: Prisma.OauthRefreshTokenWhereInput
+  orderBy?: Prisma.OauthRefreshTokenOrderByWithRelationInput | Prisma.OauthRefreshTokenOrderByWithRelationInput[]
+  cursor?: Prisma.OauthRefreshTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OauthRefreshTokenScalarFieldEnum | Prisma.OauthRefreshTokenScalarFieldEnum[]
 }
 
 /**

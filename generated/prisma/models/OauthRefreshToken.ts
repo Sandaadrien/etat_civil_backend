@@ -270,10 +270,10 @@ export type OauthRefreshTokenWhereInput = {
   authTime?: Prisma.DateTimeNullableFilter<"OauthRefreshToken"> | Date | string | null
   confirmation?: Prisma.JsonNullableFilter<"OauthRefreshToken">
   scopes?: Prisma.StringNullableListFilter<"OauthRefreshToken">
+  oauthaccesstokens?: Prisma.OauthAccessTokenListRelationFilter
   oauthclient?: Prisma.XOR<Prisma.OauthClientScalarRelationFilter, Prisma.OauthClientWhereInput>
   session?: Prisma.XOR<Prisma.SessionNullableScalarRelationFilter, Prisma.SessionWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  oauthaccesstokens?: Prisma.OauthAccessTokenListRelationFilter
 }
 
 export type OauthRefreshTokenOrderByWithRelationInput = {
@@ -295,10 +295,10 @@ export type OauthRefreshTokenOrderByWithRelationInput = {
   authTime?: Prisma.SortOrderInput | Prisma.SortOrder
   confirmation?: Prisma.SortOrderInput | Prisma.SortOrder
   scopes?: Prisma.SortOrder
+  oauthaccesstokens?: Prisma.OauthAccessTokenOrderByRelationAggregateInput
   oauthclient?: Prisma.OauthClientOrderByWithRelationInput
   session?: Prisma.SessionOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenOrderByRelationAggregateInput
 }
 
 export type OauthRefreshTokenWhereUniqueInput = Prisma.AtLeast<{
@@ -323,10 +323,10 @@ export type OauthRefreshTokenWhereUniqueInput = Prisma.AtLeast<{
   authTime?: Prisma.DateTimeNullableFilter<"OauthRefreshToken"> | Date | string | null
   confirmation?: Prisma.JsonNullableFilter<"OauthRefreshToken">
   scopes?: Prisma.StringNullableListFilter<"OauthRefreshToken">
+  oauthaccesstokens?: Prisma.OauthAccessTokenListRelationFilter
   oauthclient?: Prisma.XOR<Prisma.OauthClientScalarRelationFilter, Prisma.OauthClientWhereInput>
   session?: Prisma.XOR<Prisma.SessionNullableScalarRelationFilter, Prisma.SessionWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  oauthaccesstokens?: Prisma.OauthAccessTokenListRelationFilter
 }, "id" | "token">
 
 export type OauthRefreshTokenOrderByWithAggregationInput = {
@@ -393,10 +393,10 @@ export type OauthRefreshTokenCreateInput = {
   authTime?: Date | string | null
   confirmation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   scopes?: Prisma.OauthRefreshTokenCreatescopesInput | string[]
+  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthrefreshtokenInput
   oauthclient: Prisma.OauthClientCreateNestedOneWithoutOauthrefreshtokensInput
   session?: Prisma.SessionCreateNestedOneWithoutOauthrefreshtokensInput
   user: Prisma.UserCreateNestedOneWithoutOauthrefreshtokensInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthrefreshtokenInput
 }
 
 export type OauthRefreshTokenUncheckedCreateInput = {
@@ -437,10 +437,10 @@ export type OauthRefreshTokenUpdateInput = {
   authTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   confirmation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   scopes?: Prisma.OauthRefreshTokenUpdatescopesInput | string[]
+  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthrefreshtokenNestedInput
   oauthclient?: Prisma.OauthClientUpdateOneRequiredWithoutOauthrefreshtokensNestedInput
   session?: Prisma.SessionUpdateOneWithoutOauthrefreshtokensNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutOauthrefreshtokensNestedInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthrefreshtokenNestedInput
 }
 
 export type OauthRefreshTokenUncheckedUpdateInput = {
@@ -780,9 +780,9 @@ export type OauthRefreshTokenCreateWithoutUserInput = {
   authTime?: Date | string | null
   confirmation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   scopes?: Prisma.OauthRefreshTokenCreatescopesInput | string[]
+  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthrefreshtokenInput
   oauthclient: Prisma.OauthClientCreateNestedOneWithoutOauthrefreshtokensInput
   session?: Prisma.SessionCreateNestedOneWithoutOauthrefreshtokensInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthrefreshtokenInput
 }
 
 export type OauthRefreshTokenUncheckedCreateWithoutUserInput = {
@@ -872,9 +872,9 @@ export type OauthRefreshTokenCreateWithoutSessionInput = {
   authTime?: Date | string | null
   confirmation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   scopes?: Prisma.OauthRefreshTokenCreatescopesInput | string[]
+  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthrefreshtokenInput
   oauthclient: Prisma.OauthClientCreateNestedOneWithoutOauthrefreshtokensInput
   user: Prisma.UserCreateNestedOneWithoutOauthrefreshtokensInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthrefreshtokenInput
 }
 
 export type OauthRefreshTokenUncheckedCreateWithoutSessionInput = {
@@ -940,9 +940,9 @@ export type OauthRefreshTokenCreateWithoutOauthclientInput = {
   authTime?: Date | string | null
   confirmation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   scopes?: Prisma.OauthRefreshTokenCreatescopesInput | string[]
+  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthrefreshtokenInput
   session?: Prisma.SessionCreateNestedOneWithoutOauthrefreshtokensInput
   user: Prisma.UserCreateNestedOneWithoutOauthrefreshtokensInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutOauthrefreshtokenInput
 }
 
 export type OauthRefreshTokenUncheckedCreateWithoutOauthclientInput = {
@@ -1128,9 +1128,9 @@ export type OauthRefreshTokenUpdateWithoutUserInput = {
   authTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   confirmation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   scopes?: Prisma.OauthRefreshTokenUpdatescopesInput | string[]
+  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthrefreshtokenNestedInput
   oauthclient?: Prisma.OauthClientUpdateOneRequiredWithoutOauthrefreshtokensNestedInput
   session?: Prisma.SessionUpdateOneWithoutOauthrefreshtokensNestedInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthrefreshtokenNestedInput
 }
 
 export type OauthRefreshTokenUncheckedUpdateWithoutUserInput = {
@@ -1210,9 +1210,9 @@ export type OauthRefreshTokenUpdateWithoutSessionInput = {
   authTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   confirmation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   scopes?: Prisma.OauthRefreshTokenUpdatescopesInput | string[]
+  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthrefreshtokenNestedInput
   oauthclient?: Prisma.OauthClientUpdateOneRequiredWithoutOauthrefreshtokensNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutOauthrefreshtokensNestedInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthrefreshtokenNestedInput
 }
 
 export type OauthRefreshTokenUncheckedUpdateWithoutSessionInput = {
@@ -1292,9 +1292,9 @@ export type OauthRefreshTokenUpdateWithoutOauthclientInput = {
   authTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   confirmation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   scopes?: Prisma.OauthRefreshTokenUpdatescopesInput | string[]
+  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthrefreshtokenNestedInput
   session?: Prisma.SessionUpdateOneWithoutOauthrefreshtokensNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutOauthrefreshtokensNestedInput
-  oauthaccesstokens?: Prisma.OauthAccessTokenUpdateManyWithoutOauthrefreshtokenNestedInput
 }
 
 export type OauthRefreshTokenUncheckedUpdateWithoutOauthclientInput = {
@@ -1388,10 +1388,10 @@ export type OauthRefreshTokenSelect<ExtArgs extends runtime.Types.Extensions.Int
   authTime?: boolean
   confirmation?: boolean
   scopes?: boolean
+  oauthaccesstokens?: boolean | Prisma.OauthRefreshToken$oauthaccesstokensArgs<ExtArgs>
   oauthclient?: boolean | Prisma.OauthClientDefaultArgs<ExtArgs>
   session?: boolean | Prisma.OauthRefreshToken$sessionArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  oauthaccesstokens?: boolean | Prisma.OauthRefreshToken$oauthaccesstokensArgs<ExtArgs>
   _count?: boolean | Prisma.OauthRefreshTokenCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["oauthRefreshToken"]>
 
@@ -1466,10 +1466,10 @@ export type OauthRefreshTokenSelectScalar = {
 
 export type OauthRefreshTokenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "token" | "clientId" | "sessionId" | "userId" | "referenceId" | "authorizationCodeId" | "resources" | "requestedUserInfoClaims" | "expiresAt" | "createdAt" | "revoked" | "rotatedAt" | "rotationReplayResponse" | "rotationReplayExpiresAt" | "authTime" | "confirmation" | "scopes", ExtArgs["result"]["oauthRefreshToken"]>
 export type OauthRefreshTokenInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  oauthaccesstokens?: boolean | Prisma.OauthRefreshToken$oauthaccesstokensArgs<ExtArgs>
   oauthclient?: boolean | Prisma.OauthClientDefaultArgs<ExtArgs>
   session?: boolean | Prisma.OauthRefreshToken$sessionArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  oauthaccesstokens?: boolean | Prisma.OauthRefreshToken$oauthaccesstokensArgs<ExtArgs>
   _count?: boolean | Prisma.OauthRefreshTokenCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OauthRefreshTokenIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1486,10 +1486,10 @@ export type OauthRefreshTokenIncludeUpdateManyAndReturn<ExtArgs extends runtime.
 export type $OauthRefreshTokenPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "OauthRefreshToken"
   objects: {
+    oauthaccesstokens: Prisma.$OauthAccessTokenPayload<ExtArgs>[]
     oauthclient: Prisma.$OauthClientPayload<ExtArgs>
     session: Prisma.$SessionPayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs>
-    oauthaccesstokens: Prisma.$OauthAccessTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1904,10 +1904,10 @@ readonly fields: OauthRefreshTokenFieldRefs;
  */
 export interface Prisma__OauthRefreshTokenClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  oauthaccesstokens<T extends Prisma.OauthRefreshToken$oauthaccesstokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthRefreshToken$oauthaccesstokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OauthAccessTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   oauthclient<T extends Prisma.OauthClientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthClientDefaultArgs<ExtArgs>>): Prisma.Prisma__OauthClientClient<runtime.Types.Result.GetResult<Prisma.$OauthClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   session<T extends Prisma.OauthRefreshToken$sessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthRefreshToken$sessionArgs<ExtArgs>>): Prisma.Prisma__SessionClient<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  oauthaccesstokens<T extends Prisma.OauthRefreshToken$oauthaccesstokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OauthRefreshToken$oauthaccesstokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OauthAccessTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2356,25 +2356,6 @@ export type OauthRefreshTokenDeleteManyArgs<ExtArgs extends runtime.Types.Extens
 }
 
 /**
- * OauthRefreshToken.session
- */
-export type OauthRefreshToken$sessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Session
-   */
-  select?: Prisma.SessionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Session
-   */
-  omit?: Prisma.SessionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SessionInclude<ExtArgs> | null
-  where?: Prisma.SessionWhereInput
-}
-
-/**
  * OauthRefreshToken.oauthaccesstokens
  */
 export type OauthRefreshToken$oauthaccesstokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2396,6 +2377,25 @@ export type OauthRefreshToken$oauthaccesstokensArgs<ExtArgs extends runtime.Type
   take?: number
   skip?: number
   distinct?: Prisma.OauthAccessTokenScalarFieldEnum | Prisma.OauthAccessTokenScalarFieldEnum[]
+}
+
+/**
+ * OauthRefreshToken.session
+ */
+export type OauthRefreshToken$sessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Session
+   */
+  select?: Prisma.SessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Session
+   */
+  omit?: Prisma.SessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionInclude<ExtArgs> | null
+  where?: Prisma.SessionWhereInput
 }
 
 /**
