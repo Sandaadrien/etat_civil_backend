@@ -24,6 +24,7 @@ import { PersonneModule } from './personne/personne.module';
 import { CitizenController } from './citizen/citizen.controller';
 import { CitizenModule } from './citizen/citizen.module';
 import { HistoryModule } from './history/history.module';
+import { ShareModule } from './share/share.module';
 
 @Module({
   imports: [
@@ -47,6 +48,7 @@ import { HistoryModule } from './history/history.module';
     OcrModule,
     CitizenModule,
     HistoryModule,
+    ShareModule,
   ],
   controllers: [
     AppController,

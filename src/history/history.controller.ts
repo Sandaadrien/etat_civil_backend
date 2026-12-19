@@ -5,9 +5,7 @@ import { HistoryQueryDto } from './dto/history-query.dto';
 
 @Controller()
 export class HistoryController {
-  constructor(
-    private readonly historyService: HistoryService,
-  ) {}
+  constructor(private readonly historyService: HistoryService) {}
 
   // GET /history
   @Get('history')

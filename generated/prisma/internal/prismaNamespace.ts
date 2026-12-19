@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.10.1
- * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
+ * Prisma Client JS version: 7.10.0
+ * Query Engine version: 0edf323efd1d98336f3f0a68684b56f689b900d3
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.10.1",
-  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
+  client: "7.10.0",
+  engine: "0edf323efd1d98336f3f0a68684b56f689b900d3"
 }
 
 /**
@@ -430,7 +430,11 @@ export const ModelName = {
   OauthAccessToken: 'OauthAccessToken',
   OauthConsent: 'OauthConsent',
   OauthClientAssertion: 'OauthClientAssertion',
-  DeviceCode: 'DeviceCode'
+  DeviceCode: 'DeviceCode',
+  document_share: 'document_share',
+  document_share_item: 'document_share_item',
+  profile_share: 'profile_share',
+  shared_document: 'shared_document'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -446,7 +450,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "address" | "agent" | "application_role" | "centre" | "citizen" | "commune" | "contact_method" | "country" | "district" | "document" | "document_file" | "document_mrz" | "document_ocr_result" | "document_type" | "enrolment" | "face_biometric" | "family_relationship" | "fokontany" | "person" | "region" | "citizen_activation" | "jwks" | "oauthClient" | "oauthResource" | "oauthClientResource" | "oauthRefreshToken" | "oauthAccessToken" | "oauthConsent" | "oauthClientAssertion" | "deviceCode"
+    modelProps: "user" | "session" | "account" | "verification" | "address" | "agent" | "application_role" | "centre" | "citizen" | "commune" | "contact_method" | "country" | "district" | "document" | "document_file" | "document_mrz" | "document_ocr_result" | "document_type" | "enrolment" | "face_biometric" | "family_relationship" | "fokontany" | "person" | "region" | "citizen_activation" | "jwks" | "oauthClient" | "oauthResource" | "oauthClientResource" | "oauthRefreshToken" | "oauthAccessToken" | "oauthConsent" | "oauthClientAssertion" | "deviceCode" | "document_share" | "document_share_item" | "profile_share" | "shared_document"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2966,6 +2970,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    document_share: {
+      payload: Prisma.$document_sharePayload<ExtArgs>
+      fields: Prisma.document_shareFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.document_shareFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.document_shareFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload>
+        }
+        findFirst: {
+          args: Prisma.document_shareFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.document_shareFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload>
+        }
+        findMany: {
+          args: Prisma.document_shareFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload>[]
+        }
+        create: {
+          args: Prisma.document_shareCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload>
+        }
+        createMany: {
+          args: Prisma.document_shareCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.document_shareCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload>[]
+        }
+        delete: {
+          args: Prisma.document_shareDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload>
+        }
+        update: {
+          args: Prisma.document_shareUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload>
+        }
+        deleteMany: {
+          args: Prisma.document_shareDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.document_shareUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.document_shareUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload>[]
+        }
+        upsert: {
+          args: Prisma.document_shareUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_sharePayload>
+        }
+        aggregate: {
+          args: Prisma.Document_shareAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDocument_share>
+        }
+        groupBy: {
+          args: Prisma.document_shareGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Document_shareGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.document_shareCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Document_shareCountAggregateOutputType> | number
+        }
+      }
+    }
+    document_share_item: {
+      payload: Prisma.$document_share_itemPayload<ExtArgs>
+      fields: Prisma.document_share_itemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.document_share_itemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.document_share_itemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload>
+        }
+        findFirst: {
+          args: Prisma.document_share_itemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.document_share_itemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload>
+        }
+        findMany: {
+          args: Prisma.document_share_itemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload>[]
+        }
+        create: {
+          args: Prisma.document_share_itemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload>
+        }
+        createMany: {
+          args: Prisma.document_share_itemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.document_share_itemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload>[]
+        }
+        delete: {
+          args: Prisma.document_share_itemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload>
+        }
+        update: {
+          args: Prisma.document_share_itemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload>
+        }
+        deleteMany: {
+          args: Prisma.document_share_itemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.document_share_itemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.document_share_itemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload>[]
+        }
+        upsert: {
+          args: Prisma.document_share_itemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$document_share_itemPayload>
+        }
+        aggregate: {
+          args: Prisma.Document_share_itemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDocument_share_item>
+        }
+        groupBy: {
+          args: Prisma.document_share_itemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Document_share_itemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.document_share_itemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Document_share_itemCountAggregateOutputType> | number
+        }
+      }
+    }
+    profile_share: {
+      payload: Prisma.$profile_sharePayload<ExtArgs>
+      fields: Prisma.profile_shareFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.profile_shareFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.profile_shareFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload>
+        }
+        findFirst: {
+          args: Prisma.profile_shareFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.profile_shareFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload>
+        }
+        findMany: {
+          args: Prisma.profile_shareFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload>[]
+        }
+        create: {
+          args: Prisma.profile_shareCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload>
+        }
+        createMany: {
+          args: Prisma.profile_shareCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.profile_shareCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload>[]
+        }
+        delete: {
+          args: Prisma.profile_shareDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload>
+        }
+        update: {
+          args: Prisma.profile_shareUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload>
+        }
+        deleteMany: {
+          args: Prisma.profile_shareDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.profile_shareUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.profile_shareUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload>[]
+        }
+        upsert: {
+          args: Prisma.profile_shareUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$profile_sharePayload>
+        }
+        aggregate: {
+          args: Prisma.Profile_shareAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProfile_share>
+        }
+        groupBy: {
+          args: Prisma.profile_shareGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Profile_shareGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.profile_shareCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Profile_shareCountAggregateOutputType> | number
+        }
+      }
+    }
+    shared_document: {
+      payload: Prisma.$shared_documentPayload<ExtArgs>
+      fields: Prisma.shared_documentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.shared_documentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.shared_documentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload>
+        }
+        findFirst: {
+          args: Prisma.shared_documentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.shared_documentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload>
+        }
+        findMany: {
+          args: Prisma.shared_documentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload>[]
+        }
+        create: {
+          args: Prisma.shared_documentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload>
+        }
+        createMany: {
+          args: Prisma.shared_documentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.shared_documentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload>[]
+        }
+        delete: {
+          args: Prisma.shared_documentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload>
+        }
+        update: {
+          args: Prisma.shared_documentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload>
+        }
+        deleteMany: {
+          args: Prisma.shared_documentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.shared_documentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.shared_documentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload>[]
+        }
+        upsert: {
+          args: Prisma.shared_documentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$shared_documentPayload>
+        }
+        aggregate: {
+          args: Prisma.Shared_documentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShared_document>
+        }
+        groupBy: {
+          args: Prisma.shared_documentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Shared_documentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.shared_documentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Shared_documentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3506,6 +3806,52 @@ export const DeviceCodeScalarFieldEnum = {
 export type DeviceCodeScalarFieldEnum = (typeof DeviceCodeScalarFieldEnum)[keyof typeof DeviceCodeScalarFieldEnum]
 
 
+export const Document_shareScalarFieldEnum = {
+  id: 'id',
+  owner_citizen_id: 'owner_citizen_id',
+  recipient_citizen_id: 'recipient_citizen_id',
+  token_hash: 'token_hash',
+  expires_at: 'expires_at',
+  claimed_at: 'claimed_at',
+  revoked_at: 'revoked_at',
+  created_at: 'created_at'
+} as const
+
+export type Document_shareScalarFieldEnum = (typeof Document_shareScalarFieldEnum)[keyof typeof Document_shareScalarFieldEnum]
+
+
+export const Document_share_itemScalarFieldEnum = {
+  share_id: 'share_id',
+  document_id: 'document_id'
+} as const
+
+export type Document_share_itemScalarFieldEnum = (typeof Document_share_itemScalarFieldEnum)[keyof typeof Document_share_itemScalarFieldEnum]
+
+
+export const Profile_shareScalarFieldEnum = {
+  id: 'id',
+  citizen_id: 'citizen_id',
+  token_hash: 'token_hash',
+  expires_at: 'expires_at',
+  revoked_at: 'revoked_at',
+  last_accessed_at: 'last_accessed_at',
+  created_at: 'created_at'
+} as const
+
+export type Profile_shareScalarFieldEnum = (typeof Profile_shareScalarFieldEnum)[keyof typeof Profile_shareScalarFieldEnum]
+
+
+export const Shared_documentScalarFieldEnum = {
+  id: 'id',
+  document_id: 'document_id',
+  recipient_citizen_id: 'recipient_citizen_id',
+  source_share_id: 'source_share_id',
+  received_at: 'received_at'
+} as const
+
+export type Shared_documentScalarFieldEnum = (typeof Shared_documentScalarFieldEnum)[keyof typeof Shared_documentScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3954,6 +4300,10 @@ export type GlobalOmitConfig = {
   oauthConsent?: Prisma.OauthConsentOmit
   oauthClientAssertion?: Prisma.OauthClientAssertionOmit
   deviceCode?: Prisma.DeviceCodeOmit
+  document_share?: Prisma.document_shareOmit
+  document_share_item?: Prisma.document_share_itemOmit
+  profile_share?: Prisma.profile_shareOmit
+  shared_document?: Prisma.shared_documentOmit
 }
 
 /* Types for Logging */

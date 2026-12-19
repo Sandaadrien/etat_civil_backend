@@ -187,3 +187,23 @@ export type OauthClientAssertion = Prisma.OauthClientAssertionModel
  * 
  */
 export type DeviceCode = Prisma.DeviceCodeModel
+/**
+ * Model document_share
+ * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ */
+export type document_share = Prisma.document_shareModel
+/**
+ * Model document_share_item
+ * 
+ */
+export type document_share_item = Prisma.document_share_itemModel
+/**
+ * Model profile_share
+ * 
+ */
+export type profile_share = Prisma.profile_shareModel
+/**
+ * Model shared_document
+ * 
+ */
+export type shared_document = Prisma.shared_documentModel

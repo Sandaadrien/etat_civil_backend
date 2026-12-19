@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 
 import { prisma } from '../lib/prisma';
 
@@ -110,8 +114,16 @@ export class CitizenService {
   /**
    * Lister les documents du citoyen connecté
    * GET /citizen/documents
+   *
+   * Retourne :
+   * - Les documents personnels (OWNED)
+   * - Les documents reçus par partage (SHARED)
    */
   async getDocuments(userId: string) {
+    if (!userId || typeof userId !== 'string' || !userId.trim()) {
+      throw new BadRequestException('Identifiant utilisateur invalide.');
+    }
+    // 1. Récupérer le citoyen connecté
     const citizen = await prisma.citizen.findUnique({
       where: {
         user_id: userId,
@@ -124,6 +136,10 @@ export class CitizenService {
     if (!citizen) {
       throw new NotFoundException('Profil citoyen introuvable.');
     }
+
+    // =====================================================
+    // 2. Récupérer les documents personnels
+    // =====================================================
 
     const enrolments = await prisma.enrolment.findMany({
       where: {
@@ -141,7 +157,7 @@ export class CitizenService {
       },
     });
 
-    const documents = enrolments.flatMap((enrolment) =>
+    const ownedDocuments = enrolments.flatMap((enrolment) =>
       enrolment.document.map((document) => ({
         id: document.id,
 
@@ -151,6 +167,8 @@ export class CitizenService {
           description: document.document_type.description,
           evidence_strength: document.document_type.evidence_strength,
         },
+
+        source: 'OWNED',
 
         enrolment: {
           id: enrolment.id,
@@ -163,15 +181,101 @@ export class CitizenService {
       })),
     );
 
+    // =====================================================
+    // 3. Récupérer les documents reçus par partage
+    // =====================================================
+
+    const receivedShares = await prisma.shared_document.findMany({
+      where: {
+        recipient_citizen_id: citizen.id,
+      },
+      orderBy: {
+        received_at: 'desc',
+      },
+      select: {
+        document_id: true,
+        received_at: true,
+      },
+    });
+
+    // Récupérer les identifiants des documents partagés
+    const sharedDocumentIds = receivedShares.map(
+      (shared) => shared.document_id,
+    );
+
+    // Récupérer les informations des documents
+    const sharedDocuments =
+      sharedDocumentIds.length > 0
+        ? await prisma.document.findMany({
+            where: {
+              id: {
+                in: sharedDocumentIds,
+              },
+            },
+            include: {
+              document_type: true,
+            },
+          })
+        : [];
+
+    // Associer chaque document à sa date de réception
+    const receivedAtByDocumentId = new Map(
+      receivedShares.map((shared) => [shared.document_id, shared.received_at]),
+    );
+
+    const sharedDocumentsFormatted = sharedDocuments.map((document) => ({
+      id: document.id,
+
+      type: {
+        id: document.document_type.id,
+        name: document.document_type.name,
+        description: document.document_type.description,
+        evidence_strength: document.document_type.evidence_strength,
+      },
+
+      source: 'SHARED',
+
+      received_at: receivedAtByDocumentId.get(document.id),
+
+      created_at: document.created_at,
+    }));
+
+    // =====================================================
+    // 4. Combiner les deux catégories
+    // =====================================================
+
+    // Éviter les doublons si un document est à la fois
+    // personnel et partagé avec le même citoyen.
+    const ownedDocumentIds = new Set(
+      ownedDocuments.map((document) => document.id),
+    );
+
+    const uniqueSharedDocuments = sharedDocumentsFormatted.filter(
+      (document) => !ownedDocumentIds.has(document.id),
+    );
+
+    const documents = [...ownedDocuments, ...uniqueSharedDocuments].sort(
+      (a, b) =>
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    );
+
+    // =====================================================
+    // 5. Retourner le résultat
+    // =====================================================
+
     return {
       message: 'Documents récupérés avec succès.',
       data: {
         total: documents.length,
+
+        total_owned: ownedDocuments.length,
+
+        total_shared: uniqueSharedDocuments.length,
+
         documents,
       },
     };
   }
-
   /**
    * Consulter un document particulier
    * GET /citizen/documents/:documentId

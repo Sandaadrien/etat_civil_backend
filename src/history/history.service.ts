@@ -1,14 +1,30 @@
-import {
-  Injectable,
-  BadRequestException,
-} from '@nestjs/common';
+import { Injectable, BadRequestException } from '@nestjs/common';
 
 import { prisma } from '../lib/prisma';
 import { HistoryQueryDto } from './dto/history-query.dto';
+import { Prisma } from 'generated/prisma/client';
+
+type HistoryEnrolment = Prisma.enrolmentGetPayload<{
+  include: {
+    citizen: {
+      include: {
+        person: {
+          include: {
+            contact_method: true;
+          };
+        };
+      };
+    };
+    document: {
+      select: {
+        id: true;
+      };
+    };
+  };
+}>;
 
 @Injectable()
 export class HistoryService {
-
   /**
    * Relations nécessaires pour récupérer les informations.
    */
@@ -39,7 +55,7 @@ export class HistoryService {
    * Attention : approximation en attendant
    * l'ajout de current_step dans le schéma Prisma.
    */
-  private getCurrentStep(enrolment: any): string {
+  private getCurrentStep(enrolment: HistoryEnrolment): string {
     if (enrolment.sync_status === 'SYNCED') {
       return 'Soumission';
     }
@@ -54,13 +70,10 @@ export class HistoryService {
   /**
    * Formater les données retournées par l'API.
    */
-  private formatHistory(enrolment: any) {
+  private formatHistory(enrolment: HistoryEnrolment) {
     const person = enrolment.citizen.person;
 
-    const fullName = [
-      person.first_name,
-      person.last_name,
-    ]
+    const fullName = [person.first_name, person.last_name]
       .filter(Boolean)
       .join(' ');
 
@@ -128,9 +141,7 @@ export class HistoryService {
     ]);
 
     return {
-      data: histories.map((item) =>
-        this.formatHistory(item),
-      ),
+      data: histories.map((item) => this.formatHistory(item)),
 
       pagination: {
         total,
@@ -229,9 +240,7 @@ export class HistoryService {
       search: value,
       total: histories.length,
 
-      data: histories.map((item) =>
-        this.formatHistory(item),
-      ),
+      data: histories.map((item) => this.formatHistory(item)),
     };
   }
 }
