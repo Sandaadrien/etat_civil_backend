@@ -1,3 +1,4 @@
+import { OcrModule } from './ocr/ocr.module';
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -18,6 +19,10 @@ import { ActivationModule } from './activation/activation.module';
 import { OauthModule } from './oauth/oauth.module';
 import { CitizenAuthController } from './citizen-auth/citizen-auth.controller';
 import { CitizenAuthModule } from './citizen-auth/citizen-auth.module';
+import { PersonneService } from './personne/personne.service';
+import { PersonneModule } from './personne/personne.module';
+import { CitizenController } from './citizen/citizen.controller';
+import { CitizenModule } from './citizen/citizen.module';
 import { HistoryModule } from './history/history.module';
 
 @Module({
@@ -38,9 +43,22 @@ import { HistoryModule } from './history/history.module';
     ActivationModule,
     OauthModule,
     CitizenAuthModule,
+    PersonneModule,
+    OcrModule,
+    CitizenModule,
     HistoryModule,
   ],
-  controllers: [AppController, DashboardController, CitizenAuthController],
-  providers: [AppService, DocumentTypeService, DashboardService],
+  controllers: [
+    AppController,
+    DashboardController,
+    CitizenAuthController,
+    CitizenController,
+  ],
+  providers: [
+    AppService,
+    DocumentTypeService,
+    DashboardService,
+    PersonneService,
+  ],
 })
 export class AppModule {}
