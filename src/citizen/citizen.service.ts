@@ -280,16 +280,140 @@ export class CitizenService {
    * Consulter un document particulier
    * GET /citizen/documents/:documentId
    */
+  // async getDocumentDetails(userId: string, documentId: string) {
+  //   if (!userId || typeof userId !== 'string' || !userId.trim()) {
+  //     throw new BadRequestException('Identifiant utilisateur invalide.');
+  //   }
+  //   if (!documentId || typeof documentId !== 'string' || !documentId.trim()) {
+  //     throw new BadRequestException('Identifiant document invalide.');
+  //   }
+  //   const citizen = await prisma.citizen.findUnique({
+  //     where: {
+  //       user_id: userId,
+  //     },
+  //     select: {
+  //       id: true,
+  //     },
+  //   });
+
+  //   if (!citizen) {
+  //     throw new NotFoundException('Profil citoyen introuvable.');
+  //   }
+
+  //   const document = await prisma.document.findFirst({
+  //     where: {
+  //       id: documentId,
+
+  //       enrolment: {
+  //         citizen: {
+  //           user_id: userId,
+  //         },
+  //       },
+  //     },
+  //     include: {
+  //       document_type: true,
+  //       enrolment: {
+  //         select: {
+  //           id: true,
+  //           enrolment_type: true,
+  //           sync_status: true,
+  //           created_at: true,
+  //         },
+  //       },
+  //     },
+  //   });
+
+  //   if (!document) {
+  //     throw new NotFoundException('Document introuvable.');
+  //   }
+
+  //   return {
+  //     message: 'Détails du document récupérés.',
+  //     data: {
+  //       id: document.id,
+
+  //       type: {
+  //         id: document.document_type.id,
+  //         name: document.document_type.name,
+  //         description: document.document_type.description,
+  //         evidence_strength: document.document_type.evidence_strength,
+  //         requires_mrz: document.document_type.requires_mrz,
+  //         supports_ocr: document.document_type.supports_ocr,
+  //         requires_original: document.document_type.requires_original,
+  //       },
+
+  //       enrolment: document.enrolment,
+
+  //       created_at: document.created_at,
+  //       updated_at: document.updated_at,
+  //     },
+  //   };
+  // }
+
+  /**
+   * Consulter un document personnel ou partagé.
+   * GET /citizen/documents/:documentId
+   */
   async getDocumentDetails(userId: string, documentId: string) {
-    const document = await prisma.document.findFirst({
+    if (!userId || typeof userId !== 'string' || !userId.trim()) {
+      throw new BadRequestException('Identifiant utilisateur invalide.');
+    }
+
+    if (!documentId || typeof documentId !== 'string' || !documentId.trim()) {
+      throw new BadRequestException('Identifiant document invalide.');
+    }
+
+    // 1. Récupérer le citoyen connecté
+    const citizen = await prisma.citizen.findUnique({
+      where: {
+        user_id: userId,
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!citizen) {
+      throw new NotFoundException('Profil citoyen introuvable.');
+    }
+
+    // 2. Vérifier si le document appartient au citoyen
+    const ownedDocument = await prisma.document.findFirst({
       where: {
         id: documentId,
-
         enrolment: {
           citizen: {
             user_id: userId,
           },
         },
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    // 3. Vérifier si le document a été partagé avec le citoyen
+    const sharedDocument = ownedDocument
+      ? null
+      : await prisma.shared_document.findFirst({
+          where: {
+            document_id: documentId,
+            recipient_citizen_id: citizen.id,
+          },
+          select: {
+            id: true,
+          },
+        });
+
+    // 4. Vérifier les droits d'accès
+    if (!ownedDocument && !sharedDocument) {
+      throw new NotFoundException('Document introuvable.');
+    }
+
+    // 5. Récupérer les détails du document
+    const document = await prisma.document.findUnique({
+      where: {
+        id: documentId,
       },
       include: {
         document_type: true,
@@ -308,10 +432,13 @@ export class CitizenService {
       throw new NotFoundException('Document introuvable.');
     }
 
+    // 6. Retourner les informations
     return {
       message: 'Détails du document récupérés.',
       data: {
         id: document.id,
+
+        source: ownedDocument ? 'OWNED' : 'SHARED',
 
         type: {
           id: document.document_type.id,
